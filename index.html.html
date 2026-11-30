@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dicas de Alimentação e Saúde Renal | Cesta Básica e Dia a Dia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f8fbf9;
+      --surface: #ffffff;
+      --surface-soft: #eef7f2;
+      --ink: #132a21;
+      --ink-muted: #4b655a;
+      --border: #d8e8df;
+      --green-900: #0f4c36;
+      --green-700: #167956;
+      --green-500: #1fa374;
+      --green-100: #e3f5ee;
+      --amber-bg: #fff8eb;
+      --amber-border: #f5cf87;
+      --amber-text: #854d0e;
+      --red-bg: #fef2f2;
+      --red-border: #fecaca;
+      --red-text: #991b1b;
+      --blue-bg: #eff6ff;
+      --blue-border: #bfdbfe;
+      --blue-text: #1e40af;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 4px 16px rgba(15, 76, 54, 0.05);
+      --shadow-md: 0 12px 28px rgba(15, 76, 54, 0.08);
+      --font-scale: 1;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: calc(15px * var(--font-scale));
+      -webkit-text-size-adjust: 100%;
+    }
+
+    @media (min-width: 640px) {
+      html {
+        font-size: calc(16px * var(--font-scale));
+      }
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    main, section, header, footer, div, article, button, input, ul, ol, li, p, h1, h2, h3, h4 {
+      max-width: 100%;
+      min-width: 0;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+      text-align: left;
+      word-wrap: break-word;
+    }
+
+    p, li, .why-tip, .meal-note, .disclaimer {
+      text-align: left;
+      word-wrap: break-word;
+    }
+
+    @media (min-width: 768px) {
+      p, li, .why-tip, .meal-note, .disclaimer {
+        text-align: justify;
+        text-justify: inter-word;
+      }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin-inline: auto;
+      padding-inline: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .container {
+        padding-inline: 24px;
+      }
+    }
+
+    .topbar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .topbar-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+      padding-block: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .topbar-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 64px;
+      }
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--green-900);
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--green-700), var(--green-500));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .btn-chip:hover, .btn-chip.active {
+      border-color: var(--green-700);
+      background: var(--green-100);
+      color: var(--green-900);
+    }
+
+    .btn-pdf {
+      background: var(--green-700);
+      color: #ffffff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      flex: 1 1 auto;
+      transition: transform 0.18s ease, background 0.2s ease;
+    }
+
+    @media (min-width: 640px) {
+      .btn-pdf {
+        flex: 0 0 auto;
+      }
+    }
+
+    .btn-pdf:hover {
+      background: var(--green-900);
+    }
+
+    .hero {
+      padding: 24px 0 26px;
+      background: linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (min-width: 640px) {
+      .hero {
+        padding: 40px 0 32px;
+      }
+    }
+
+    .pill {
+      display: inline-block;
+      background: var(--green-100);
+      color: var(--green-900);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 5px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      text-align: left;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.5rem, 6vw, 2.55rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .hero p.lead {
+      color: var(--ink-muted);
+      font-size: 0.96rem;
+      margin-bottom: 20px;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 720px) {
+      .profile-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+
+    .profile-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .profile-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--green-500);
+      box-shadow: var(--shadow-md);
+    }
+
+    .profile-card.selected {
+      border-color: var(--green-700);
+      background: linear-gradient(180deg, #ffffff 0%, var(--green-100) 100%);
+    }
+
+    .profile-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .selected-badge {
+      display: none;
+      background: var(--green-700);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .profile-card.selected .selected-badge {
+      display: inline-block;
+    }
+
+    .profile-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      background: var(--green-100);
+      color: var(--green-900);
+      flex-shrink: 0;
+    }
+
+    .profile-card h2 { font-size: 1.08rem; font-weight: 700; }
+    .profile-card p { font-size: 0.9rem; color: var(--ink-muted); }
+
+    section { padding: 28px 0; }
+
+    @media (min-width: 640px) {
+      section { padding: 40px 0; }
+    }
+
+    .section-head { margin-bottom: 16px; }
+
+    .section-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--green-700);
+      margin-bottom: 4px;
+      display: block;
+      text-align: left;
+    }
+
+    .section-head h2 { font-size: clamp(1.3rem, 5vw, 1.85rem); font-weight: 800; }
+    .section-head p { color: var(--ink-muted); margin-top: 6px; font-size: 0.95rem; }
+
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .dynamic-swap { animation: fadeSlide 0.3s ease; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .why-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .why-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+
+    .why-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      width: 100%;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .why-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      background: var(--green-100);
+      color: var(--green-900);
+    }
+
+    .why-card h3 { font-size: 1.02rem; margin-bottom: 6px; }
+    .why-card p { font-size: 0.9rem; color: var(--ink-muted); }
+
+    .why-tip {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--green-900);
+    }
+
+    .active-banner {
+      background: var(--surface);
+      border: 1px solid var(--green-500);
+      border-left: 5px solid var(--green-700);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (min-width: 760px) {
+      .active-banner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 22px;
+      }
+    }
+
+    .active-meta-box {
+      background: var(--green-100);
+      color: var(--green-900);
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: left;
+      width: 100%;
+    }
+
+    @media (min-width: 760px) {
+      .active-meta-box {
+        max-width: 380px;
+        width: auto;
+        flex-shrink: 0;
+      }
+    }
+
+    .meals-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 760px) {
+      .meals-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+
+    .meal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      width: 100%;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .meal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .meal-time { font-weight: 800; font-size: 0.98rem; color: var(--green-900); }
+
+    .meal-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--surface-soft);
+      color: var(--green-700);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .meal-items { list-style: none; display: grid; gap: 7px; }
+
+    .meal-items li {
+      font-size: 0.9rem;
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .meal-items li::before {
+      content: "•";
+      color: var(--green-700);
+      font-weight: 900;
+      position: absolute;
+      left: 0;
+    }
+
+    .meal-note {
+      background: var(--surface-soft);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      color: var(--ink);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      align-items: center;
+      width: 100%;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    @media (min-width: 640px) {
+      .search-input {
+        flex: 1 1 240px;
+        width: auto;
+        border-radius: 999px;
+      }
+    }
+
+    .search-input:focus {
+      outline: 2px solid var(--green-500);
+      border-color: var(--green-700);
+    }
+
+    .foods-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 560px) {
+      .foods-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 920px) {
+      .foods-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .food-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .status-pill {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      text-align: left;
+    }
+
+    .status-ok { background: var(--green-100); color: var(--green-900); }
+    .status-cook { background: var(--amber-bg); color: var(--amber-text); border: 1px solid var(--amber-border); }
+    .status-caution { background: var(--blue-bg); color: var(--blue-text); border: 1px solid var(--blue-border); }
+    .status-avoid { background: var(--red-bg); color: var(--red-text); border: 1px solid var(--red-border); }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    @media (min-width: 760px) {
+      .two-col {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+    }
+
+    .box-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      width: 100%;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .steps {
+      list-style: none;
+      counter-reset: step;
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .steps li {
+      counter-increment: step;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 0.9rem;
+    }
+
+    .steps li::before {
+      content: counter(step);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--green-700);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .pdf-sheet {
+      display: none;
+    }
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 24px 0 36px;
+      color: var(--ink-muted);
+      font-size: 0.86rem;
+    }
+
+    .disclaimer {
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+      color: var(--red-text);
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    @media print {
+      .topbar, .controls, .filter-bar, #foodSearch, .reveal, .profile-grid, .hero p.lead, .hero .pill {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+        color: #000000;
+        font-size: 10pt;
+        line-height: 1.45;
+      }
+      .hero {
+        background: none;
+        border: none;
+        padding: 4px 0 10px;
+      }
+      .hero h1 {
+        font-size: 1.45rem;
+        margin-bottom: 4px;
+      }
+      .pdf-sheet {
+        display: block;
+      }
+      .pdf-header-box {
+        border: 2px solid #0f4c36;
+        border-radius: 10px;
+        padding: 12px 14px;
+        background: #f3faf6;
+        margin-bottom: 12px;
+      }
+      .pdf-cols-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+      .pdf-panel {
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 10px 12px;
+        break-inside: avoid;
+      }
+      .pdf-panel h3 {
+        font-size: 0.98rem;
+        margin-bottom: 6px;
+      }
+      .pdf-panel ul, .pdf-panel ol {
+        padding-left: 16px;
+        font-size: 0.88rem;
+      }
+      .pdf-panel li {
+        margin-bottom: 4px;
+      }
+      .pdf-notes-line {
+        border: 1px dashed #64748b;
+        border-radius: 8px;
+        padding: 10px 12px;
+        font-size: 0.86rem;
+        margin-top: 10px;
+        break-inside: avoid;
+      }
+      footer {
+        padding-top: 14px;
+        font-size: 0.82rem;
+      }
+    }
+  </style>
+</head>
+</head>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#topo" class="brand">
+        <span class="brand-mark" aria-hidden="true">🌿</span>
+        <span>Alimentação e Saúde Renal</span>
+      </a>
+
+      <div class="controls">
+        <button type="button" class="btn-chip" id="fontDec" title="Diminuir fonte">A-</button>
+        <button type="button" class="btn-chip" id="fontInc" title="Aumentar fonte">A+</button>
+        <button type="button" class="btn-pdf" id="downloadPdfBtn">
+          <span>Baixar PDF Completo: O que comer e evitar</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="topo">
+    <section class="hero">
+      <div class="container">
+        <span class="pill">Educação em Saúde • Cesta Básica e Dia a Dia</span>
+        <h1>Dicas simples de alimentação para cuidar dos rins</h1>
+        <p class="lead">
+          Escolha seu perfil para ver orientações individualizadas com itens do dia a dia e da cesta básica, entender o porquê de cada cuidado e baixar um PDF completo com o que comer, o que evitar, preparo na cozinha e espaço para anotações da equipe de saúde.
+        </p>
+
+        <div class="profile-grid" role="tablist" aria-label="Escolha seu perfil">
+          <button type="button" class="profile-card selected" data-profile="prevencao">
+            <div class="profile-card-top">
+              <span class="profile-icon" aria-hidden="true">🌱</span>
+              <span class="selected-badge">Selecionado</span>
+            </div>
+            <h2>Quero me prevenir</h2>
+            <p>Para quem quer cuidar dos rins, controlar a pressão e manter uma alimentação equilibrada com itens do dia a dia.</p>
+          </button>
+
+          <button type="button" class="profile-card" data-profile="conservador">
+            <div class="profile-card-top">
+              <span class="profile-icon" aria-hidden="true">🛡️</span>
+              <span class="selected-badge">Selecionado</span>
+            </div>
+            <h2>Renal crônico sem diálise</h2>
+            <p>Para quem acompanha a doença renal sem diálise e precisa de cuidados adaptados aos exames e à orientação clínica.</p>
+          </button>
+
+          <button type="button" class="profile-card" data-profile="dialise">
+            <div class="profile-card-top">
+              <span class="profile-icon" aria-hidden="true">💧</span>
+              <span class="selected-badge">Selecionado</span>
+            </div>
+            <h2>Renal crônico em diálise</h2>
+            <p>Para quem faz hemodiálise ou diálise peritoneal e precisa repor proteínas e ajustar sal, líquidos, potássio e fósforo.</p>
+          </button>
+        </div>
+
+        <div id="pdfSheet" class="pdf-sheet" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section id="antes-de-tudo" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Antes de tudo</span>
+          <h2>Entenda o porquê de cada cuidado</h2>
+          <p>Compreender o papel dos rins, dos minerais e das proteínas evita restrições desnecessárias e ajuda a aplicar as orientações da equipe de saúde.</p>
+        </div>
+
+        <div class="why-grid" id="whyGrid"></div>
+      </div>
+    </section>
+
+    <section id="dicas-perfil" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Orientações por perfil</span>
+          <h2>Opções de refeições e dicas com itens do dia a dia</h2>
+          <p>Sugestões práticas com alimentos acessíveis da cesta básica, sempre sujeitas à adaptação individual conforme exames e prescrição.</p>
+        </div>
+
+        <div class="active-banner dynamic-swap" id="activeBanner"></div>
+        <div class="meals-grid dynamic-swap" id="mealsContainer"></div>
+      </div>
+    </section>
+
+    <section id="alimentos" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">O que comer e o que evitar</span>
+          <h2>Guia rápido da cesta básica e da feira</h2>
+          <p>Busque um alimento ou filtre pela orientação. Lembre-se: restrições de potássio, fósforo ou ajustes de porção dependem de exames, condição clínica e orientação profissional.</p>
+        </div>
+
+        <div class="filter-bar">
+          <input type="search" id="foodSearch" class="search-input" placeholder="Buscar alimento (ex.: arroz, feijão, lentilha, banana, macaxeira, carambola)..." aria-label="Buscar alimento" />
+          <button type="button" class="btn-chip active" data-filter="all">Todos</button>
+          <button type="button" class="btn-chip" data-filter="ok">Opções habituais, conforme necessidade individual</button>
+          <button type="button" class="btn-chip" data-filter="cook">Redução parcial por fervura (se indicado)</button>
+          <button type="button" class="btn-chip" data-filter="caution">Moderar se indicado</button>
+          <button type="button" class="btn-chip" data-filter="avoid">Evitar</button>
+        </div>
+
+        <div class="foods-grid" id="foodsGrid"></div>
+      </div>
+    </section>
+
+    <section id="cozinha" class="reveal">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">Na cozinha</span>
+          <h2>Como preparar alimentos e temperar com segurança</h2>
+        </div>
+
+        <div class="two-col">
+          <div class="box-card">
+            <h3>Técnica da água fervente (legumes e tubérculos)</h3>
+            <p style="color: var(--ink-muted); margin-top: 6px; font-size: 0.93rem;">
+              Recomendada <strong>quando houver indicação de reduzir o potássio na alimentação</strong> em legumes e tubérculos (como batata, mandioca/macaxeira, abóbora, chuchu, couve-flor, berinjela ou quiabo). O método <strong>reduz parte do potássio, mas não o elimina completamente</strong>.
+            </p>
+            <ol class="steps">
+              <li>Descasque e corte os pedaços em tamanhos menores.</li>
+              <li>Leve ao fogo em panela com bastante água fervente até cozinhar.</li>
+              <li><strong>Descarte (jogue fora) a água do cozimento</strong> — parte do potássio sai nessa água, sem eliminação total do mineral.</li>
+              <li>Finalize com temperos naturais (alho, cebola, cheiro-verde, limão ou ervas).</li>
+            </ol>
+          </div>
+
+          <div class="box-card">
+            <h3>Dicas essenciais para o seu perfil</h3>
+            <ul class="meal-items" id="tipsList" style="margin-top: 12px;"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="disclaimer">
+        <strong>Atenção:</strong> Este material é educativo e não substitui a avaliação individual com médico ou nutricionista. Necessidades de proteína, potássio, fósforo e líquidos variam conforme estágio da doença renal, modalidade de tratamento, exames laboratoriais e estado nutricional.
+      </div>
+      <p>
+        <strong>Referências científicas:</strong> KDIGO 2024 <em>Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease</em>; Diretriz BRASPEN de Terapia Nutricional no Paciente com Doença Renal (2021); Linhas de Cuidado do Ministério da Saúde (DRC em Adultos); Guia REA Fiocruz/OPAS e literatura especializada atual. Projeto acadêmico — Nefrologia / UFPB.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const DATA = {
+      explicacoes: [
+        {
+          tag: "Sal e Pressão",
+          title: "Por que não comer muito sal?",
+          text: "O excesso de sódio favorece a retenção de líquidos, eleva a pressão arterial e sobrecarrega os vasos dos rins e do coração. Na diálise, também aumenta a sede e o ganho de líquido entre as sessões.",
+          tip: "Referência geral: menos de 5 g de sal por dia no total (cerca de 1 colher de chá rasa somando preparo e alimentos), salvo exceções clínicas."
+        },
+        {
+          tag: "Potássio e Exames",
+          title: "Por que cuidar do potássio quando há indicação?",
+          text: "O potássio em excesso no sangue (hiperpotassemia) pode afetar o ritmo do coração e causar fraqueza muscular. Porém, a restrição de potássio depende de exames laboratoriais, função renal, medicamentos, condição clínica e orientação nutricional — não é regra automática para todo mundo.",
+          tip: "Evite temperos prontos, ultraprocessados e sal light/dietético (muitos contêm cloreto de potássio)."
+        },
+        {
+          tag: "Proteína e Nutrição",
+          title: "Por que a proteína muda com ou sem diálise?",
+          text: "Na DRC sem diálise, a diretriz KDIGO 2024 sugere cerca de 0,8 g/kg/dia como referência em adultos (G3–G5), exigindo cautela e avaliação individualizada — sobretudo em pessoas com fragilidade, risco nutricional ou instabilidade metabólica, onde restrições inadequadas favorecem desnutrição e perda muscular. Na diálise, há perdas durante o tratamento, exigindo maior aporte proteico ajustado ao caso.",
+          tip: "Ajuste sempre com médico e nutricionista: restrições inadequadas aumentam o risco de desnutrição e perda muscular."
+        },
+        {
+          tag: "Fósforo e Aditivos",
+          title: "Por que diferenciar fósforo natural de aditivos?",
+          text: "O fósforo natural de alimentos como feijão, lentilha, grão-de-bico e castanhas tem menor absorção intestinal. Já os aditivos de fósforo em embutidos, refrigerantes, caldos prontos e ultraprocessados são absorvidos quase por completo e elevam o fósforo no sangue.",
+          tip: "Priorize reduzir ultraprocessados com aditivos fosfatados quando indicado, sem excluir alimentos naturais automaticamente."
+        }
+      ],
+      perfis: {
+        prevencao: {
+          nome: "Quero me prevenir",
+          resumo: "Foco em reduzir excesso de sal e ultraprocessados, manter a pressão e a glicemia em dia e montar refeições variadas com alimentos acessíveis do dia a dia e da cesta básica.",
+          meta: "Sal < 5 g/dia (referência geral) • Comida de verdade da cesta básica • Hidratação adequada às necessidades individuais.",
+          comerLista: [
+            "Arroz, cuscuz de milho, macaxeira/mandioca, batata e inhame em porções equilibradas",
+            "Verduras, legumes e frutas variadas do dia a dia",
+            "Feijão, lentilha, grão-de-bico, castanhas, ovos, frango, peixe e carnes magras com pouco sal",
+            "Temperos naturais: alho, cebola, coentro, cebolinha, salsinha, orégano e limão"
+          ],
+          evitarLista: [
+            "Excesso de sal de cozinha e temperos prontos/caldos em cubo",
+            "Embutidos (salsicha, linguiça, presunto, mortadela), carnes muito salgadas e empanados ultraprocessados",
+            "Refrigerantes, salgadinhos de pacote e biscoitos ultraprocessados em excesso"
+          ],
+          pratos: [
+            {
+              periodo: "Café da manhã",
+              foco: "Energia e fibras",
+              itens: [
+                "Cuscuz de milho ou pão caseiro com pouco sal",
+                "1 ovo mexido com cheiro-verde e tomate",
+                "1 fruta fresca da estação"
+              ],
+              nota: "Evite embutidos e biscoitos recheados no dia a dia."
+            },
+            {
+              periodo: "Almoço da cesta básica",
+              foco: "Refeição completa",
+              itens: [
+                "Arroz e feijão, lentilha ou grão-de-bico em porção equilibrada",
+                "Frango ou peixe assado/grelhado com ervas",
+                "Salada crua e legumes cozidos com pouco óleo e sal"
+              ],
+              nota: "Use alho, cebola, ervas e limão para dar sabor sem exagerar no sal."
+            },
+            {
+              periodo: "Jantar leve",
+              foco: "Simplicidade",
+              itens: [
+                "Macaxeira/mandioca ou inhame cozido em porção moderada",
+                "Omelete com legumes picados",
+                "Folhas verdes frescas"
+              ],
+              nota: "Reduzir o sal desde cedo ajuda a proteger rins e coração."
+            }
+          ],
+          dicas: [
+            "Priorize alimentos in natura e minimamente processados da cesta básica.",
+            "Não é necessário forçar grandes volumes de água para proteger os rins: ajuste a hidratação às suas necessidades individuais, condições clínicas, clima e orientações profissionais.",
+            "Controle hipertensão e diabetes e mantenha hábitos de vida saudáveis, incluindo atividade física regular."
+          ],
+          liquidosPdf: "Na prevenção, não é necessário forçar o consumo de grandes volumes de água para proteger os rins; a hidratação deve ser adequada às necessidades individuais, condições clínicas, clima e orientações profissionais."
+        },
+        conservador: {
+          nome: "Renal crônico sem diálise",
+          resumo: "Foco em proteger os rins sem diálise, evitar excesso de sal e aditivos fosfatados, e ajustar proteína, potássio e líquidos conforme exames, condição clínica e acompanhamento profissional.",
+          meta: "Proteína de referência ~0,8 g/kg/dia (KDIGO 2024; individualizar — cautela em fragilidade/risco nutricional) • Sal < 5 g/dia • Potássio e líquidos conforme exames e clínica.",
+          comerLista: [
+            "Arroz, cuscuz de milho e raízes/legumes em porções ajustadas ao seu plano",
+            "Frutas e verduras (não são automaticamente proibidas na DRC; ajuste quantidade, tipo e preparo conforme exames e orientação profissional)",
+            "Porções ajustadas de ovos, frango, peixe ou carne magra; leguminosas (feijão, lentilha, grão-de-bico) e castanhas avaliadas individualmente (fósforo vegetal tem menor biodisponibilidade)",
+            "Temperos naturais: alho, cebola, ervas frescas e limão"
+          ],
+          evitarLista: [
+            "Carambola (contraindicada na doença renal)",
+            "Sal light ou dietético (feito com cloreto de potássio)",
+            "Ultraprocessados com aditivos fosfatados e excesso de sódio (caldos prontos, embutidos, refrigerantes, empanados)",
+            "Restrições automáticas de frutas, verduras, leguminosas ou potássio sem indicação clínica ou exame alterado"
+          ],
+          pratos: [
+            {
+              periodo: "Café da manhã",
+              foco: "Baixo sódio",
+              itens: [
+                "Cuscuz de milho ou pão simples com pouco sal",
+                "1 ovo cozido ou mexido com ervas",
+                "Fruta adequada ao seu plano e exames (ex.: maçã, pera ou abacaxi conforme orientação)"
+              ],
+              nota: "Evite pães muito salgados e bebidas ultraprocessadas com aditivos."
+            },
+            {
+              periodo: "Almoço equilibrado",
+              foco: "Ajuste individualizado",
+              itens: [
+                "Arroz + porção de feijão, lentilha ou grão-de-bico conforme orientação nutricional e exames",
+                "Porção proteica ajustada ao seu plano (evitando restrições inadequadas que favoreçam desnutrição)",
+                "Legumes cozidos (se indicado reduzir potássio, ferver e descartar a água, sabendo que reduz parte do mineral)"
+              ],
+              nota: "A referência de ~0,8 g/kg/dia (KDIGO 2024) deve ser individualizada com médico e nutricionista, especialmente em idosos, risco nutricional ou instabilidade metabólica."
+            },
+            {
+              periodo: "Jantar simples",
+              foco: "Conforto e controle",
+              itens: [
+                "Inhame, batata ou macaxeira cozida em porção moderada",
+                "Verduras/legumes adequados com temperos naturais",
+                "Porção proteica conforme prescrição"
+              ],
+              nota: "Leve seus exames recentes às consultas para individualizar quantidades e evitar restrições desnecessárias."
+            }
+          ],
+          dicas: [
+            "Evite carambola e não use sal light/dietético sem liberação médica.",
+            "Frutas, verduras e leguminosas não são automaticamente proibidas na DRC: a moderação depende de exames, condição clínica e orientação profissional, priorizando reduzir aditivos fosfatados de ultraprocessados.",
+            "Mantenha acompanhamento médico e nutricional para evitar desnutrição, perda muscular ou restrições sem necessidade."
+          ],
+          liquidosPdf: "Na DRC sem diálise, a restrição de líquidos não é universal; deve ser individualizada conforme condições clínicas associadas que alterem o balanço hídrico, exames e orientação médica."
+        },
+        dialise: {
+          nome: "Renal crônico em diálise",
+          resumo: "Foco em repor proteínas considerando perdas do tratamento, estado nutricional e modalidade de diálise, controlar sal e aditivos fosfatados, e ajustar líquidos e potássio conforme exames e balanço hídrico.",
+          meta: "Proteína ~1,2 g/kg/dia (referência geral; individualizar conforme modalidade, estado nutricional e clínica) • Sal < 5 g/dia • Líquidos e potássio individualizados.",
+          comerLista: [
+            "Fontes proteicas adequadas à prescrição: ovos, frango, peixe e carnes magras",
+            "Arroz, cuscuz e raízes/legumes preparados conforme necessidade individual e orientação de potássio",
+            "Frutas e hortaliças adequadas aos seus exames e plano nutricional (não são automaticamente proibidas sem indicação)",
+            "Temperos naturais para dar sabor sem aumentar o sal"
+          ],
+          evitarLista: [
+            "Carambola e sal light/dietético com potássio",
+            "Excesso de sal e caldos prontos (aumentam a sede e o ganho de peso entre sessões)",
+            "Ultraprocessados com aditivos fosfatados de alta absorção (embutidos, refrigerantes, temperos industrializados)",
+            "Excesso de líquidos ou de alimentos ricos em potássio (como banana, mamão, laranja, melão, água de coco) e leguminosas/castanhas quando houver indicação clínica, exame alterado ou necessidade de balanço hídrico"
+          ],
+          pratos: [
+            {
+              periodo: "Café da manhã",
+              foco: "Proteína e atenção a líquidos",
+              itens: [
+                "1 a 2 ovos com pão ou cuscuz com pouco sal",
+                "Fruta adequada ao seu plano e exames em porção moderada"
+              ],
+              nota: "Líquidos do café da manhã (café, leite, chá e água) entram na conta diária quando há limite hídrico."
+            },
+            {
+              periodo: "Almoço no dia a dia",
+              foco: "Manutenção nutricional",
+              itens: [
+                "Porção proteica ajustada à sua prescrição (frango, carne, peixe ou ovos)",
+                "Arroz + porção de feijão, lentilha ou grão-de-bico conforme orientação de potássio e fósforo",
+                "Legumes/verduras adequados (se indicado reduzir potássio, ferver e descartar a água reduz parte do mineral)"
+              ],
+              nota: "A necessidade proteica (~1,2 g/kg/dia como referência geral) deve ser individualizada conforme modalidade de diálise, estado nutricional e condições clínicas."
+            },
+            {
+              periodo: "Jantar",
+              foco: "Equilíbrio diário",
+              itens: [
+                "Carboidrato da cesta básica + fonte proteica",
+                "Vegetais adequados com temperos naturais",
+                "Líquidos conforme meta combinada com a equipe"
+              ],
+              nota: "Menos sal ajuda a diminuir a sede e facilita o controle do balanço hídrico e do ganho de peso interdialítico."
+            }
+          ],
+          dicas: [
+            "Reduzir o sal ajuda a controlar a sede e o ganho de peso entre sessões, avaliado conforme diurese residual, modalidade de diálise, ganho de peso interdialítico e estado volêmico.",
+            "Não exclua frutas, verduras ou leguminosas automaticamente sem avaliação dos seus exames e da equipe nutricional.",
+            "Mantenha o aporte proteico adequado e individualizado para prevenir desnutrição e perda muscular."
+          ],
+          liquidosPdf: "Na diálise, o controle de líquidos é individualizado: depende da diurese residual, da modalidade de diálise, do ganho de peso interdialítico, do estado volêmico e da orientação da equipe."
+        }
+      },
+      alimentos: [
+        { name: "Arroz (branco / parboilizado)", group: "Cesta básica", status: "ok", label: "Opções habituais, conforme necessidade individual", note: "Alimento habitual da cesta básica; ajuste a porção às suas metas energéticas e prepare com pouco sal." },
+        { name: "Ovos (galinha)", group: "Proteína", status: "ok", label: "Opções habituais, conforme necessidade individual", note: "Fonte proteica acessível do dia a dia; a quantidade deve ser ajustada conforme fase do tratamento, estado nutricional e orientação profissional." },
+        { name: "Maçã, Pera e Abacaxi", group: "Frutas", status: "ok", label: "Opções habituais, conforme necessidade individual", note: "Frutas com menor teor de potássio na listagem de referência; ajuste as porções ao seu plano individual." },
+        { name: "Alface, Agrião, Repolho e Pepino", group: "Verduras e hortaliças", status: "ok", label: "Opções habituais, conforme necessidade individual", note: "Hortaliças de baixo potássio; higienize bem e ajuste porções conforme necessidade individual." },
+        { name: "Batata, Mandioca/Macaxeira e Abóbora", group: "Legumes e tubérculos", status: "cook", label: "Redução parcial por fervura (se indicado)", note: "Não exigem fervura obrigatória para todos; quando indicado reduzir potássio, ferver em água e descartá-la reduz parte do mineral, sem eliminá-lo completamente." },
+        { name: "Chuchu, Couve-flor, Berinjela e Quiabo", group: "Legumes", status: "cook", label: "Redução parcial por fervura (se indicado)", note: "Quando houver indicação de reduzir potássio, o cozimento com descarte da água reduz parcialmente o mineral, sem eliminação total." },
+        { name: "Feijão, Lentilha, Grão-de-bico e Castanhas", group: "Leguminosas e oleaginosas", status: "caution", label: "Moderar se indicado", note: "O fósforo vegetal tem menor biodisponibilidade que os aditivos dos ultraprocessados; evite exclusão indiscriminada e ajuste conforme exames e orientação nutricional." },
+        { name: "Banana, Mamão, Laranja, Melão e Água de coco", group: "Frutas e bebidas com maior potássio", status: "caution", label: "Moderar se indicado", note: "Frutas e verduras não são automaticamente proibidas na DRC; a moderação aplica-se conforme hiperpotassemia/exames, condição clínica e orientação profissional." },
+        { name: "Carambola", group: "Fruta", status: "avoid", label: "Evitar", note: "Contraindicada na doença renal pelo risco de toxicidade neurológica." },
+        { name: "Sal light / dietético e Caldos prontos", group: "Temperos e ultraprocessados", status: "avoid", label: "Evitar", note: "Sal light contém cloreto de potássio; caldos prontos e ultraprocessados concentram sódio e aditivos fosfatados de alta absorção." }
+      ]
+    };
+
+    let currentProfile = localStorage.getItem("renal_profile") || "prevencao";
+    let currentFilter = "all";
+    let searchTerm = "";
+    let fontScale = parseFloat(localStorage.getItem("renal_font_scale") || "1");
+
+    const whyGrid = document.getElementById("whyGrid");
+    const activeBanner = document.getElementById("activeBanner");
+    const mealsContainer = document.getElementById("mealsContainer");
+    const foodsGrid = document.getElementById("foodsGrid");
+    const tipsList = document.getElementById("tipsList");
+    const pdfSheet = document.getElementById("pdfSheet");
+    const foodSearch = document.getElementById("foodSearch");
+
+    function applyFontScale() {
+      document.documentElement.style.setProperty("--font-scale", fontScale);
+      localStorage.setItem("renal_font_scale", String(fontScale));
+    }
+
+    function renderWhyCards() {
+      whyGrid.innerHTML = DATA.explicacoes.map(item => `
+        <article class="why-card">
+          <span class="why-badge">${item.tag}</span>
+          <h3>${item.title}</h3>
+          <p>${item.text}</p>
+          <div class="why-tip">${item.tip}</div>
+        </article>
+      `).join("");
+    }
+
+    function renderProfile(profileKey) {
+      currentProfile = profileKey;
+      localStorage.setItem("renal_profile", profileKey);
+
+      document.querySelectorAll(".profile-card").forEach(card => {
+        card.classList.toggle("selected", card.dataset.profile === profileKey);
+      });
+
+      const p = DATA.perfis[profileKey];
+
+      activeBanner.classList.remove("dynamic-swap");
+      mealsContainer.classList.remove("dynamic-swap");
+      void activeBanner.offsetWidth;
+      activeBanner.classList.add("dynamic-swap");
+      mealsContainer.classList.add("dynamic-swap");
+
+      activeBanner.innerHTML = `
+        <div>
+          <span class="section-tag" style="margin-bottom: 2px;">Perfil ativo</span>
+          <h3 style="font-size: 1.25rem; color: var(--green-900);">${p.nome}</h3>
+          <p style="color: var(--ink-muted); font-size: 0.94rem; margin-top: 4px; max-width: 68ch;">${p.resumo}</p>
+        </div>
+        <div class="active-meta-box">
+          ${p.meta}
+        </div>
+      `;
+
+      mealsContainer.innerHTML = p.pratos.map(meal => `
+        <article class="meal-card">
+          <div>
+            <div class="meal-top">
+              <span class="meal-time">${meal.periodo}</span>
+              <span class="meal-tag">${meal.foco}</span>
+            </div>
+            <ul class="meal-items">
+              ${meal.itens.map(i => `<li>${i}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="meal-note"><strong>Dica:</strong> ${meal.nota}</div>
+        </article>
+      `).join("");
+
+      tipsList.innerHTML = p.dicas.map(d => `<li>${d}</li>`).join("");
+
+      pdfSheet.innerHTML = `
+        <div class="pdf-header-box">
+          <p style="font-size: 0.8rem; font-weight: 700; color: #167956; text-transform: uppercase;">Guia Educativo em PDF • Cesta Básica e Dia a Dia (KDIGO 2024 / BRASPEN / MS)</p>
+          <h2 style="font-size: 1.2rem; color: #0f4c36; margin-top: 2px;">Perfil: ${p.nome}</h2>
+          <p style="font-size: 0.88rem; color: #1e293b; margin-top: 4px;"><strong>Resumo de referência (individualizar com equipe):</strong> ${p.meta}</p>
+          <p style="font-size: 0.86rem; color: #334155; margin-top: 4px;"><strong>Líquidos e hidratação:</strong> ${p.liquidosPdf}</p>
+        </div>
+
+        <div class="pdf-cols-2">
+          <div class="pdf-panel">
+            <h3 style="color: #0f4c36;">O que comer no dia a dia</h3>
+            <ul>${p.comerLista.map(item => `<li>${item}</li>`).join("")}</ul>
+          </div>
+          <div class="pdf-panel">
+            <h3 style="color: #991b1b;">O que evitar ou moderar conforme exames e clínica</h3>
+            <ul>${p.evitarLista.map(item => `<li>${item}</li>`).join("")}</ul>
+          </div>
+        </div>
+
+        <div class="pdf-cols-2">
+          <div class="pdf-panel">
+            <h3 style="color: #0f4c36;">Sugestões de refeições da cesta básica</h3>
+            <ul>
+              ${p.pratos.map(m => `<li><strong>${m.periodo}:</strong> ${m.itens.join("; ")}. <em>(${m.nota})</em></li>`).join("")}
+            </ul>
+          </div>
+          <div class="pdf-panel">
+            <h3 style="color: #854d0e;">Preparo na cozinha e pontos-chave</h3>
+            <ol>
+              <li><strong>Sal e fósforo:</strong> priorize alimentos naturais e temperos caseiros; reduza ultraprocessados com aditivos fosfatados (maior absorção) quando indicado, sem excluir alimentos naturais sem necessidade.</li>
+              <li><strong>Potássio e fervura:</strong> restrições de potássio são individualizadas; quando indicado reduzir potássio em raízes e legumes, ferver em água e descartá-la reduz parte do mineral, sem eliminá-lo completamente.</li>
+              <li><strong>Individualização e nutrição:</strong> ajuste proteína, potássio, fósforo e líquidos com médico e nutricionista para evitar desnutrição, perda muscular ou restrições desnecessárias.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="pdf-notes-line">
+          <strong>Anotações da equipe de saúde / paciente (exames, metas individualizadas, líquidos ou porções):</strong>
+          <div style="height: 22px; border-bottom: 1px dotted #94a3b8; margin-top: 6px;"></div>
+          <div style="height: 22px; border-bottom: 1px dotted #94a3b8;"></div>
+        </div>
+      `;
+    }
+
+    function normalizeText(str) {
+      return str.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+    }
+
+    function renderFoods() {
+      const q = normalizeText(searchTerm.trim());
+      const filtered = DATA.alimentos.filter(item => {
+        const matchesStatus = currentFilter === "all" || item.status === currentFilter;
+        const matchesQuery = !q ||
+          normalizeText(item.name).includes(q) ||
+          normalizeText(item.group).includes(q) ||
+          normalizeText(item.note).includes(q);
+        return matchesStatus && matchesQuery;
+      });
+
+      if (!filtered.length) {
+        foodsGrid.innerHTML = `<p style="color: var(--ink-muted); grid-column: 1 / -1;">Nenhum alimento encontrado para "${searchTerm}".</p>`;
+        return;
+      }
+
+      const badgeClass = {
+        ok: "status-ok",
+        cook: "status-cook",
+        caution: "status-caution",
+        avoid: "status-avoid"
+      };
+
+      foodsGrid.innerHTML = filtered.map(item => `
+        <article class="food-card">
+          <span class="status-pill ${badgeClass[item.status]}">${item.label}</span>
+          <h3 style="font-size: 1rem;">${item.name}</h3>
+          <span style="font-size: 0.78rem; color: var(--ink-muted); font-weight: 600;">${item.group}</span>
+          <p style="font-size: 0.88rem; color: var(--ink-muted);">${item.note}</p>
+        </article>
+      `).join("");
+    }
+
+    document.querySelectorAll(".profile-card").forEach(btn => {
+      btn.addEventListener("click", () => {
+        renderProfile(btn.dataset.profile);
+        document.getElementById("dicas-perfil").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    document.querySelectorAll("[data-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll("[data-filter]").forEach(b => b.classList.toggle("active", b === btn));
+        renderFoods();
+      });
+    });
+
+    foodSearch.addEventListener("input", (e) => {
+      searchTerm = e.target.value;
+      renderFoods();
+    });
+
+    document.getElementById("fontInc").addEventListener("click", () => {
+      fontScale = Math.min(1.25, +(fontScale + 0.08).toFixed(2));
+      applyFontScale();
+    });
+
+    document.getElementById("fontDec").addEventListener("click", () => {
+      fontScale = Math.max(0.92, +(fontScale - 0.08).toFixed(2));
+      applyFontScale();
+    });
+
+    document.getElementById("downloadPdfBtn").addEventListener("click", () => {
+      document.querySelectorAll(".reveal").forEach(el => el.classList.add("visible"));
+      window.print();
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    applyFontScale();
+    renderWhyCards();
+    renderProfile(currentProfile);
+    renderFoods();
+  </script>
+</body>
+</html>
