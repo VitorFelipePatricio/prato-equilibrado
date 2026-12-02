@@ -571,6 +571,8 @@ let searchTerm = "";
 let titleBeforePrint = "";
 
 const stickyProfileName = document.getElementById("stickyProfileName");
+const menuToggleBtn = document.getElementById("menuToggleBtn");
+const topbarMenu = document.getElementById("topbarMenu");
 const profileSwitcherBtn = document.getElementById("profileSwitcherBtn");
 const profileSwitcherMenu = document.getElementById("profileSwitcherMenu");
 const resumoTitle = document.getElementById("resumoTitle");
@@ -1108,7 +1110,31 @@ function auditProfiles() {
   });
 }
 
-// Seletor compacto ("Trocar perfil")
+// Menu hambúrguer mobile e seletor compacto de perfil no topo
+function setMobileMenuOpen(open) {
+  topbarMenu.classList.toggle("open", open);
+  menuToggleBtn.setAttribute("aria-expanded", String(open));
+  menuToggleBtn.setAttribute(
+    "aria-label",
+    open ? "Fechar menu de navegação" : "Abrir menu de navegação"
+  );
+  if (!open && !profileSwitcherMenu.hidden) {
+    setSwitcherOpen(false);
+  }
+}
+
+menuToggleBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  const nextOpen = !topbarMenu.classList.contains("open");
+  setMobileMenuOpen(nextOpen);
+});
+
+topbarMenu.addEventListener("click", (e) => {
+  if (e.target.closest(".nav-link") || e.target.closest("#downloadPdfBtn")) {
+    setMobileMenuOpen(false);
+  }
+});
+
 function setSwitcherOpen(open) {
   profileSwitcherMenu.hidden = !open;
   profileSwitcherBtn.setAttribute("aria-expanded", String(open));
@@ -1131,19 +1157,32 @@ profileSwitcherMenu.addEventListener("click", (e) => {
   if (!btn) return;
   applyProfile(btn.dataset.switchProfile);
   setSwitcherOpen(false);
-  profileSwitcherBtn.focus();
+  if (topbarMenu.classList.contains("open")) {
+    setMobileMenuOpen(false);
+    menuToggleBtn.focus();
+  } else {
+    profileSwitcherBtn.focus();
+  }
 });
 
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && !profileSwitcherMenu.hidden) {
-    setSwitcherOpen(false);
-    profileSwitcherBtn.focus();
+  if (e.key === "Escape") {
+    if (!profileSwitcherMenu.hidden) {
+      setSwitcherOpen(false);
+      profileSwitcherBtn.focus();
+    } else if (topbarMenu.classList.contains("open")) {
+      setMobileMenuOpen(false);
+      menuToggleBtn.focus();
+    }
   }
 });
 
 document.addEventListener("click", (e) => {
   if (!profileSwitcherMenu.hidden && !e.target.closest(".profile-switcher")) {
     setSwitcherOpen(false);
+  }
+  if (topbarMenu.classList.contains("open") && !e.target.closest(".topbar")) {
+    setMobileMenuOpen(false);
   }
 });
 

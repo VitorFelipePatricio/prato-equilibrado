@@ -20,72 +20,85 @@
         <span class="brand-text">Alimentação e Saúde Renal</span>
       </a>
 
-      <nav class="main-nav" aria-label="Navegação principal">
-        <a href="#perfil" class="nav-link">Perfil</a>
-        <a href="#comer-evitar" class="nav-link">Comer e evitar</a>
-        <a href="#alimentos" class="nav-link">Alimentos</a>
-        <a href="#preparo" class="nav-link">Preparo</a>
-        <a href="#entender" class="nav-link">Entender</a>
-      </nav>
-
-      <div class="controls">
-        <button type="button" class="btn btn-outline-light" id="downloadPdfBtn">
-          <span aria-hidden="true">⬇</span>
-          <span>Baixar guia (PDF)</span>
-        </button>
-      </div>
-    </div>
-
-    <div class="sticky-profile-bar" id="stickyProfileBar" aria-live="polite">
-      <div class="container sticky-profile-inner">
-        <span class="sticky-profile-label">
-          Perfil ativo: <strong id="stickyProfileName">Quero me prevenir</strong>
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menuToggleBtn"
+        aria-expanded="false"
+        aria-controls="topbarMenu"
+        aria-label="Abrir menu de navegação"
+      >
+        <span class="menu-bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
         </span>
+      </button>
 
-        <div class="profile-switcher">
-          <button
-            type="button"
-            id="profileSwitcherBtn"
-            class="sticky-profile-btn"
-            aria-expanded="false"
-            aria-controls="profileSwitcherMenu"
-            aria-haspopup="dialog"
-          >
-            Trocar perfil
-          </button>
+      <div class="topbar-menu" id="topbarMenu">
+        <nav class="main-nav" aria-label="Navegação principal">
+          <a href="#perfil" class="nav-link">Perfil</a>
+          <a href="#comer-evitar" class="nav-link">Comer e evitar</a>
+          <a href="#alimentos" class="nav-link">Alimentos</a>
+          <a href="#preparo" class="nav-link">Preparo</a>
+          <a href="#entender" class="nav-link">Entender</a>
+        </nav>
 
-          <div
-            id="profileSwitcherMenu"
-            class="profile-switcher-menu"
-            role="dialog"
-            aria-label="Escolher perfil de saúde"
-            hidden
-          >
-            <p class="switcher-title">Escolha seu perfil</p>
-            <div class="switcher-options">
-              <button type="button" class="switcher-option active" data-switch-profile="prevencao" aria-pressed="true">
-                <span class="switcher-dot dot-prevencao" aria-hidden="true"></span>
-                <span class="switcher-text">
-                  <strong>Quero me prevenir</strong>
-                  <span>Cuidado geral e prevenção</span>
-                </span>
-              </button>
-              <button type="button" class="switcher-option" data-switch-profile="conservador" aria-pressed="false">
-                <span class="switcher-dot dot-conservador" aria-hidden="true"></span>
-                <span class="switcher-text">
-                  <strong>Renal crônico sem diálise</strong>
-                  <span>Acompanhamento sem diálise</span>
-                </span>
-              </button>
-              <button type="button" class="switcher-option" data-switch-profile="dialise" aria-pressed="false">
-                <span class="switcher-dot dot-dialise" aria-hidden="true"></span>
-                <span class="switcher-text">
-                  <strong>Renal crônico em diálise</strong>
-                  <span>Hemodiálise ou diálise peritoneal</span>
-                </span>
-              </button>
+        <div class="controls">
+          <div class="profile-switcher">
+            <button
+              type="button"
+              id="profileSwitcherBtn"
+              class="sticky-profile-btn"
+              aria-expanded="false"
+              aria-controls="profileSwitcherMenu"
+              aria-haspopup="dialog"
+              aria-label="Trocar perfil"
+              title="Trocar perfil"
+            >
+              <span class="switcher-btn-dot" aria-hidden="true"></span>
+              <span id="stickyProfileName" class="switcher-btn-label">Quero me prevenir</span>
+              <span class="chevron chevron-sm" aria-hidden="true"></span>
+            </button>
+
+            <div
+              id="profileSwitcherMenu"
+              class="profile-switcher-menu"
+              role="dialog"
+              aria-label="Escolher perfil de saúde"
+              hidden
+            >
+              <p class="switcher-title">Escolha seu perfil</p>
+              <div class="switcher-options">
+                <button type="button" class="switcher-option active" data-switch-profile="prevencao" aria-pressed="true">
+                  <span class="switcher-dot dot-prevencao" aria-hidden="true"></span>
+                  <span class="switcher-text">
+                    <strong>Quero me prevenir</strong>
+                    <span>Cuidado geral e prevenção</span>
+                  </span>
+                </button>
+                <button type="button" class="switcher-option" data-switch-profile="conservador" aria-pressed="false">
+                  <span class="switcher-dot dot-conservador" aria-hidden="true"></span>
+                  <span class="switcher-text">
+                    <strong>Renal crônico sem diálise</strong>
+                    <span>Acompanhamento sem diálise</span>
+                  </span>
+                </button>
+                <button type="button" class="switcher-option" data-switch-profile="dialise" aria-pressed="false">
+                  <span class="switcher-dot dot-dialise" aria-hidden="true"></span>
+                  <span class="switcher-text">
+                    <strong>Renal crônico em diálise</strong>
+                    <span>Hemodiálise ou diálise peritoneal</span>
+                  </span>
+                </button>
+              </div>
             </div>
           </div>
+
+          <button type="button" class="btn btn-outline-light" id="downloadPdfBtn">
+            <span aria-hidden="true">⬇</span>
+            <span>Baixar guia (PDF)</span>
+          </button>
         </div>
       </div>
     </div>
