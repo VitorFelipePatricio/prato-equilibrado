@@ -234,10 +234,30 @@
               placeholder="Buscar alimento (ex.: arroz, feijão, banana, carambola)..."
               aria-label="Buscar alimento pelo nome, grupo ou observação"
             />
-            <label for="groupFilter" class="sr-only">Filtrar por grupo de alimentos</label>
-            <select id="groupFilter" class="group-select" aria-label="Filtrar por grupo de alimentos">
-              <option value="all">Todos os grupos</option>
-            </select>
+            <div class="group-dropdown" id="groupDropdown">
+              <button
+                type="button"
+                id="groupFilterBtn"
+                class="group-select-btn"
+                aria-haspopup="listbox"
+                aria-expanded="false"
+                aria-controls="groupFilterMenu"
+                aria-label="Filtrar por grupo de alimentos"
+              >
+                <span class="group-select-value" id="groupFilterLabel">
+                  <span class="group-select-icon" aria-hidden="true">🍽️</span>
+                  <span>Todos os grupos</span>
+                </span>
+                <span class="chevron chevron-sm" aria-hidden="true"></span>
+              </button>
+              <div
+                id="groupFilterMenu"
+                class="group-dropdown-menu"
+                role="listbox"
+                aria-label="Grupos de alimentos"
+                hidden
+              ></div>
+            </div>
           </div>
 
           <div class="filter-bar" role="group" aria-label="Filtrar por orientação">

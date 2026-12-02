@@ -414,27 +414,39 @@ const PERFIS = {
 const EXPLICACOES = [
   {
     tag: "Sal e Pressão",
-    title: "Por que controlar o sal e o sódio?",
-    text: "Na DRC recomenda-se menos de 2 g de sódio (< 5 g de sal) por dia, salvo em nefropatia perdedora de sal. Sódio elevado também aumenta a sede na diálise.",
-    tip: "Referência geral em adultos (OMS): < 2 g de sódio (< 5 g de sal) por dia."
+    title: "Por que precisamos controlar o sal e o sódio?",
+    paragraphs: [
+      "O sal de cozinha e o sódio escondido nos alimentos industrializados fazem o corpo reter mais água e elevam a pressão arterial. Quando a pressão fica alta por muito tempo, os rins precisam trabalhar redobrado e podem se desgastar mais rápido. Por isso, reduzir o sal ajuda a proteger os rins tanto de quem quer se prevenir quanto de quem já tem doença renal.",
+      "Para quem faz diálise, o excesso de sal traz mais um desafio no dia a dia: ele dá muita sede, o que dificulta controlar a quantidade de líquidos entre uma sessão e outra. Apenas em situações raras, quando o médico identifica que o rim está perdendo sal em excesso, essa orientação pode ser diferente."
+    ],
+    tip: "Na cozinha, o segredo é trocar o excesso de sal e os temperos prontos por temperos naturais — como alho, cebola, cheiro-verde, limão e ervas. Aos poucos, o paladar se acostuma e a comida continua muito saborosa."
   },
   {
     tag: "Potássio e Exames",
-    title: "Por que ajustar o potássio com prudência?",
-    text: "Medicamentos, função renal residual, hidratação, glicemia e equilíbrio ácido-base influenciam o potássio no sangue. Por isso, ajustes dependem de exames, evitando restrições automáticas a frutas e hortaliças.",
-    tip: "Quando houver restrição, evite primeiro ultraprocessados com aditivos de potássio e sal light com cloreto de potássio."
+    title: "Por que o potássio deve ser ajustado com cuidado?",
+    paragraphs: [
+      "O potássio é um mineral importante para o corpo e está presente em muitas frutas, verduras e legumes que fazem bem à saúde. Quando os rins não conseguem eliminar o excesso como deveriam, o potássio pode se acumular no sangue — mas a comida não é a única causa disso. Os remédios que a pessoa toma, o nível de açúcar no sangue, a hidratação e o quanto os rins ainda funcionam também interferem nesse resultado.",
+      "Por isso, não vale sair cortando frutas, verduras e legumes por conta própria sem orientação. Esses alimentos oferecem fibras e nutrientes essenciais, e tirar tudo sem necessidade pode até prejudicar a alimentação. O ajuste do potássio deve sempre acompanhar os exames de sangue e a orientação do médico ou do nutricionista."
+    ],
+    tip: "Se os exames mostrarem que é preciso reduzir o potássio, comece evitando alimentos ultraprocessados (que costumam levar aditivos com potássio) e o sal light, que substitui parte do sal comum por potássio. E, quando orientado, ferver legumes e descartar a água ajuda a diminuir o potássio do prato."
   },
   {
     tag: "Proteína e Nutrição",
-    title: "Por que a proteína muda com ou sem diálise?",
-    text: "Na DRC G3–G5 sem diálise, a referência é 0,6–0,8 g/kg/dia (KDIGO: 0,8 g/kg/dia), evitando > 1,3 g/kg/dia e sem restringir em instabilidade metabólica ou fragilidade. Na diálise sobe para 1,2 g/kg/dia (idosos: 1,2–1,5 g/kg/dia).",
-    tip: "Crianças com DRC não devem ter restrição proteica; metas exigem acompanhamento de nutricionista renal."
+    title: "Por que a quantidade de proteína muda com ou sem diálise?",
+    paragraphs: [
+      "As proteínas — presentes em alimentos como carnes, ovos, frango, peixe e feijão — são fundamentais para manter a força, os músculos e o corpo bem nutrido. Quando a pessoa tem doença renal e não faz diálise, comer proteína em excesso faz os rins trabalharem demais para filtrar os resíduos. Por isso, nessa fase costuma-se moderar as porções, sem exagerar, mas também sem cortar demais para não enfraquecer o organismo.",
+      "Já quando a pessoa começa a fazer diálise, a situação se inverte: durante o tratamento, parte das proteínas acaba sendo perdida. Por isso, quem faz diálise precisa caprichar um pouco mais nas proteínas todos os dias — especialmente idosos, que precisam ainda mais de cuidado para não perder massa muscular. Em momentos de fraqueza, doença aguda ou no caso de crianças com doença renal, também não se faz restrição de proteína."
+    ],
+    tip: "Cada fase pede um equilíbrio diferente. O ideal é nunca fazer dietas radicais por conta própria e combinar a quantidade certa de proteínas com o nutricionista que acompanha o seu tratamento."
   },
   {
     tag: "Fósforo e Aditivos",
-    title: "Por que diferenciar fósforo natural de aditivos?",
-    text: "O fósforo inorgânico dos aditivos de alimentos processados é muito mais absorvido do que o fósforo natural de vegetais. A restrição foca em hiperfosfatemia persistente após avaliar cálcio e PTH.",
-    tip: "Na diálise, prefira fontes com baixa relação fósforo/proteína (como clara de ovo e carnes) e evite excesso de laticínios e suplementos sem prescrição."
+    title: "Qual a diferença entre o fósforo natural e o dos alimentos industrializados?",
+    paragraphs: [
+      "Nem todo fósforo que comemos age da mesma forma no corpo. O fósforo natural, encontrado em alimentos de origem vegetal como feijão, lentilha e sementes, é aproveitado só em parte pelo intestino. Já o fósforo artificial — adicionado pela indústria em embutidos, refrigerantes, comidas congeladas e temperos prontos para conservar e dar sabor — é absorvido quase por completo e sobe muito mais rápido no sangue.",
+      "Por causa disso, antes de restringir alimentos saudáveis, o cuidado principal é cortar os industrializados cheios de aditivos. A redução mais rigorosa de fósforo só costuma ser indicada quando os exames de sangue mostram que ele continua alto de forma persistente, avaliado junto com outros exames dos ossos e do cálcio."
+    ],
+    tip: "Para quem faz diálise, boas escolhas do dia a dia são a clara de ovo e as carnes magras, que entregam bastante proteína sem carregar tanto fósforo. Também vale evitar excesso de queijos e laticínios e nunca usar suplementos de vitaminas ou minerais sem prescrição médica."
   }
 ];
 
@@ -588,7 +600,10 @@ const foodsContainer = document.getElementById("foodsContainer");
 const foodsCount = document.getElementById("foodsCount");
 const foodsLegend = document.getElementById("foodsLegend");
 const foodSearch = document.getElementById("foodSearch");
-const groupFilter = document.getElementById("groupFilter");
+const groupDropdown = document.getElementById("groupDropdown");
+const groupFilterBtn = document.getElementById("groupFilterBtn");
+const groupFilterLabel = document.getElementById("groupFilterLabel");
+const groupFilterMenu = document.getElementById("groupFilterMenu");
 const preparoContainer = document.getElementById("preparoContainer");
 const qaList = document.getElementById("qaList");
 const downloadProfileName = document.getElementById("downloadProfileName");
@@ -596,19 +611,76 @@ const staticPdfLink = document.getElementById("staticPdfLink");
 const pdfSheet = document.getElementById("pdfSheet");
 
 function populateGroupFilter() {
-  const groups = Object.keys(GROUP_ICONS);
-  groups.forEach((group) => {
-    const opt = document.createElement("option");
-    opt.value = group;
-    opt.textContent = `${GROUP_ICONS[group]} ${group}`;
-    groupFilter.appendChild(opt);
+  const options = [
+    { value: "all", icon: "🍽️", label: "Todos os grupos" },
+    ...Object.keys(GROUP_ICONS).map((group) => ({
+      value: group,
+      icon: GROUP_ICONS[group] || "🍽️",
+      label: group
+    }))
+  ];
+
+  groupFilterMenu.innerHTML = options
+    .map(
+      (opt) => `
+      <button
+        type="button"
+        class="group-option"
+        role="option"
+        data-group-value="${opt.value}"
+        aria-selected="false"
+      >
+        <span class="group-option-main">
+          <span class="group-select-icon" aria-hidden="true">${opt.icon}</span>
+          <span>${opt.label}</span>
+        </span>
+        <span class="group-option-check" aria-hidden="true">✓</span>
+      </button>
+    `
+    )
+    .join("");
+
+  updateGroupFilterUI();
+}
+
+function setGroupDropdownOpen(open) {
+  groupFilterMenu.hidden = !open;
+  groupFilterBtn.setAttribute("aria-expanded", String(open));
+}
+
+function updateGroupFilterUI() {
+  const isAll = currentGroup === "all";
+  const icon = isAll ? "🍽️" : GROUP_ICONS[currentGroup] || "🍽️";
+  const label = isAll ? "Todos os grupos" : currentGroup;
+
+  groupFilterLabel.innerHTML = `
+    <span class="group-select-icon" aria-hidden="true">${icon}</span>
+    <span>${label}</span>
+  `;
+
+  groupFilterMenu.querySelectorAll(".group-option").forEach((opt) => {
+    const isSelected = opt.dataset.groupValue === currentGroup;
+    opt.classList.toggle("active", isSelected);
+    opt.setAttribute("aria-selected", String(isSelected));
   });
 }
 
+function selectFoodGroup(value) {
+  currentGroup = value || "all";
+  updateGroupFilterUI();
+  setGroupDropdownOpen(false);
+  renderFoods();
+}
+
 function renderQaList() {
-  qaList.innerHTML = EXPLICACOES.map(
-    (item, idx) => `
-      <details class="qa-item"${idx === 0 ? " open" : ""}>
+  qaList.innerHTML = EXPLICACOES.map((item) => {
+    const paragraphsHtml = (item.paragraphs || [item.text])
+      .filter(Boolean)
+      .map((p) => `<p>${p}</p>`)
+      .join("");
+
+    return `
+      <details class="qa-item">
         <summary class="qa-summary">
           <span class="qa-summary-main">
             <span class="qa-tag">${item.tag}</span>
@@ -617,12 +689,12 @@ function renderQaList() {
           <span class="chevron" aria-hidden="true"></span>
         </summary>
         <div class="qa-body">
-          <p>${item.text}</p>
+          ${paragraphsHtml}
           <p class="qa-tip">${item.tip}</p>
         </div>
       </details>
-    `
-  ).join("");
+    `;
+  }).join("");
 }
 
 function renderComerEvitar(profileKey) {
@@ -692,10 +764,10 @@ function renderFoods() {
   const expandAllGroups = Boolean(q) || currentFilter !== "all" || currentGroup !== "all";
 
   foodsContainer.innerHTML = grouped
-    .map(({ group, items }, idx) => {
+    .map(({ group, items }) => {
       const icon = GROUP_ICONS[group] || "🍽️";
       return `
-      <details class="food-group"${expandAllGroups || idx === 0 ? " open" : ""}>
+      <details class="food-group"${expandAllGroups ? " open" : ""}>
         <summary class="food-group-summary">
           <span class="food-group-heading">
             <span class="food-group-icon" aria-hidden="true">${icon}</span>
@@ -1167,7 +1239,10 @@ profileSwitcherMenu.addEventListener("click", (e) => {
 
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
-    if (!profileSwitcherMenu.hidden) {
+    if (!groupFilterMenu.hidden) {
+      setGroupDropdownOpen(false);
+      groupFilterBtn.focus();
+    } else if (!profileSwitcherMenu.hidden) {
       setSwitcherOpen(false);
       profileSwitcherBtn.focus();
     } else if (topbarMenu.classList.contains("open")) {
@@ -1178,6 +1253,9 @@ document.addEventListener("keydown", (e) => {
 });
 
 document.addEventListener("click", (e) => {
+  if (!groupFilterMenu.hidden && !e.target.closest("#groupDropdown")) {
+    setGroupDropdownOpen(false);
+  }
   if (!profileSwitcherMenu.hidden && !e.target.closest(".profile-switcher")) {
     setSwitcherOpen(false);
   }
@@ -1265,9 +1343,46 @@ document.querySelectorAll("[data-filter]").forEach((btn) => {
   });
 });
 
-groupFilter.addEventListener("change", (e) => {
-  currentGroup = e.target.value;
-  renderFoods();
+groupFilterBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  const nextOpen = groupFilterMenu.hidden;
+  setGroupDropdownOpen(nextOpen);
+  if (nextOpen) {
+    const activeOpt = groupFilterMenu.querySelector(".group-option.active");
+    if (activeOpt) activeOpt.focus();
+  }
+});
+
+groupFilterMenu.addEventListener("click", (e) => {
+  const opt = e.target.closest(".group-option");
+  if (!opt) return;
+  selectFoodGroup(opt.dataset.groupValue);
+  groupFilterBtn.focus();
+});
+
+groupDropdown.addEventListener("keydown", (e) => {
+  const options = Array.from(groupFilterMenu.querySelectorAll(".group-option"));
+  if (!options.length) return;
+
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    e.preventDefault();
+    if (groupFilterMenu.hidden) {
+      setGroupDropdownOpen(true);
+      const activeIdx = Math.max(0, options.findIndex((o) => o.classList.contains("active")));
+      options[activeIdx].focus();
+      return;
+    }
+    const currentIdx = options.indexOf(document.activeElement);
+    const step = e.key === "ArrowDown" ? 1 : -1;
+    const nextIdx = currentIdx === -1 ? 0 : (currentIdx + step + options.length) % options.length;
+    options[nextIdx].focus();
+  } else if (e.key === "Home" && !groupFilterMenu.hidden) {
+    e.preventDefault();
+    options[0].focus();
+  } else if (e.key === "End" && !groupFilterMenu.hidden) {
+    e.preventDefault();
+    options[options.length - 1].focus();
+  }
 });
 
 foodSearch.addEventListener("input", (e) => {

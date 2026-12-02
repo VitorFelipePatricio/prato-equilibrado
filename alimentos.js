@@ -17,7 +17,7 @@ const GROUP_ICONS = {
   "Legumes": "🥦",
   "Tubérculos e raízes": "🥔",
   "Cereais": "🍚",
-  "Leguminosas": "🫘",
+  "Leguminosas": "🍲",
   "Oleaginosas": "🥜",
   "Carnes, ovos e laticínios": "🥚",
   "Bebidas": "🥤",
