@@ -1,3 +1,27 @@
+/*
+ * Alimentação e Saúde Renal — Lógica de Perfis, Regras, Cardápios e PDF
+ *
+ * Referência do perfil Prevenção (extraída de bases_cientificas.pdf):
+ * TORRES, Elizabeth Aparecida Ferraz da Silva; SILVA, Sandra Maria Chemin Seabra da (coord.).
+ * Bases científicas da alimentação saudável: diretrizes da OMS.
+ * Autoras: Eliana Bistriche Giuntini, Fernanda de Oliveira Martins, Kristy Soraya Coelho e Silvia Cozzolino.
+ * São Paulo: ILSI Brasil — International Life Sciences Institute do Brasil, 2025. E-book (Versão 01).
+ * REVISAR: O PDF anexo não traz ficha catalográfica, ISBN nem edição definitiva ("Material em processo de finalização. Versão 01 (17/11/2025)", pág. 47).
+ *
+ * IDs internos ligados às páginas/seções de bases_cientificas.pdf:
+ * - AS1 [pág. 9, Cap. 1; pág. 10, Seções 2.1–2.2]: Alimentação equilibrada, variada e diversificada promove saúde e previne deficiências, excessos e DCNT; padrões diversos podem ser saudáveis.
+ * - AS2 [pág. 11, Seção 2.2]: Quatro princípios da dieta saudável (OMS, 2024): Adequada, Balanceada, Moderada e Diversa.
+ * - AS3 [pág. 11, Seção 2.2; pág. 16, Seção 3.2; págs. 41–42, Cap. 5]: Equilíbrio energético de macronutrientes para adultos (carboidratos 45–75%, proteínas 10–15%, lipídios 15–30%).
+ * - AS4 [pág. 12, Seção 2.2; págs. 16–17, Seção 3.2; pág. 24, Quadro 1; pág. 42, Cap. 5]: Carboidratos principalmente de cereais integrais, hortaliças, frutas e leguminosas (>= 400 g/dia de vegetais e frutas; >= 25 g/dia de fibras alimentares).
+ * - AS5 [pág. 11, Seção 2.2; págs. 17–18, Seção 3.2; pág. 28, Seção 3.5; págs. 41–42, Cap. 5]: Açúcares livres <= 10% da energia diária (benefício adicional <= 5%); evitar excesso em bebidas adoçadas e doces.
+ * - AS6 [pág. 12, Seção 2.2; págs. 41–42, Cap. 5]: Sódio limitado a < 2 g/dia (2.000 mg/dia), equivalente a < 5 g de sal de cozinha/dia.
+ * - AS7 [pág. 11, Seção 2.2; págs. 34–38, Seções 4.2–4.7; págs. 41–42, Cap. 5]: Lipídios <= 30% da energia, gorduras saturadas < 10% e trans < 1%; preferir gorduras insaturadas (azeite, óleos vegetais, peixes, nozes/sementes com ômega-3) e substituir manteiga/banha.
+ * - AS8 [págs. 13–14, Seções 2.4–2.5; pág. 40, Cap. 5]: Dietas saudáveis dependem do conjunto dos alimentos, variedade, porções e frequência de consumo, respeitando contexto e individualidades.
+ * - AS9 [pág. 10, Seção 2.1; pág. 14, Seção 2.5; págs. 24–25, Seção 3.5; pág. 38, Seção 4.7]: Segurança alimentar e preparo: lavar vegetais/frutas com água potável (e hipoclorito quando possível); benefícios em frescos, cozidos, congelados ou enlatados; cozinhar em vez de fritar; moderar molhos/condimentos prontos.
+ * - AS10 [págs. 18–25 e 28, Seções 3.3–3.5]: Priorizar fibras naturais dos alimentos (não suplementos isolados); combinar cereais integrais e refinados sem eliminar cereais.
+ * - AS11 [pág. 38, Seção 4.7]: Óleos, gorduras, nozes e castanhas têm alta densidade energética (9 kcal/g); atenção às porções (2 a 4 porções/dia no total: 1–2 de óleos/gorduras e 1–2 de nozes/castanhas).
+ */
+
 const ENABLE_STATIC_PDF = false;
 
 const STATUS_META = {
@@ -11,8 +35,9 @@ const REGRAS_POR_PERFIL = {
   carambola: {
     prevencao: {
       status: "caution",
-      nota: "Sem restrição nas fontes anexas para quem tem função renal normal; consumir com moderação. Se você tem hipertensão, diabetes ou histórico familiar e nunca fez exame de função renal, converse com um profissional antes.",
-      fonte: "REVISAR"
+      nota: "Sem restrição específica para quem tem função renal normal; consumir com moderação. Se você tem hipertensão, diabetes ou histórico familiar e nunca fez exame de função renal, converse com um profissional antes.",
+      // REVISAR: carambola não consta em bases_cientificas.pdf; aviso mantido conforme definição clínica.
+      fonte: "Ressalva clínica"
     },
     conservador: {
       status: "avoid",
@@ -28,8 +53,8 @@ const REGRAS_POR_PERFIL = {
   k_baixo: {
     prevencao: {
       status: "ok",
-      nota: "Opção habitual dentro de uma alimentação saudável e variada.",
-      fonte: "A1, REVISAR"
+      nota: "Opção habitual; frutas e hortaliças são base da alimentação saudável (meta da OMS: pelo menos 400 g/dia somando vegetais e frutas) e fornecem fibras naturais.",
+      fonte: "AS4, AS9, AS10"
     },
     conservador: {
       status: "ok",
@@ -45,8 +70,8 @@ const REGRAS_POR_PERFIL = {
   k_baixo_fervura: {
     prevencao: {
       status: "ok",
-      nota: "Opção habitual; na prevenção não exige fervura com descarte da água.",
-      fonte: "A1, REVISAR"
+      nota: "Opção habitual; faz parte de uma alimentação variada e não exige fervura com descarte da água. Prefira preparos cozidos a frituras e use pouco sal.",
+      fonte: "AS4, AS6, AS9"
     },
     conservador: {
       status: "cook",
@@ -62,8 +87,8 @@ const REGRAS_POR_PERFIL = {
   k_alto: {
     prevencao: {
       status: "ok",
-      nota: "Opção habitual na prevenção; sem restrição de potássio das diretrizes de DRC.",
-      fonte: "A1, REVISAR"
+      nota: "Opção habitual em alimentação variada e equilibrada, sem restrição de potássio; prefira versões frescas e sem excesso de açúcares adicionados.",
+      fonte: "AS2, AS4, AS5"
     },
     conservador: {
       status: "caution",
@@ -79,8 +104,8 @@ const REGRAS_POR_PERFIL = {
   leguminosa: {
     prevencao: {
       status: "ok",
-      nota: "Opção habitual em padrão alimentar variado com vegetais.",
-      fonte: "A1, REVISAR"
+      nota: "Opção habitual; leguminosas são fontes recomendadas de carboidratos de alta qualidade e fibras naturais (meta da OMS: pelo menos 25 g/dia de fibras).",
+      fonte: "AS4, AS10"
     },
     conservador: {
       status: "caution",
@@ -96,8 +121,8 @@ const REGRAS_POR_PERFIL = {
   oleaginosa: {
     prevencao: {
       status: "ok",
-      nota: "Opção habitual em alimentação variada (preferir sem adição de sal).",
-      fonte: "A1, S4, REVISAR"
+      nota: "Opção habitual; fontes de gorduras insaturadas e ômega-3. Prefira sem adição de sal e observe as porções (1 a 2 porções/dia de nozes e castanhas).",
+      fonte: "AS6, AS7, AS11"
     },
     conservador: {
       status: "caution",
@@ -113,8 +138,8 @@ const REGRAS_POR_PERFIL = {
   bebida_k_alto: {
     prevencao: {
       status: "ok",
-      nota: "Opção habitual na prevenção; sem restrição de potássio das diretrizes de DRC.",
-      fonte: "REVISAR"
+      nota: "Opção habitual em alimentação variada, sem restrição de potássio; evite adicionar excesso de açúcar.",
+      fonte: "AS2, AS5"
     },
     conservador: {
       status: "caution",
@@ -130,8 +155,8 @@ const REGRAS_POR_PERFIL = {
   laticinio: {
     prevencao: {
       status: "ok",
-      nota: "Fora da listagem — conferir com nutricionista. Uso habitual em alimentação variada.",
-      fonte: "REVISAR"
+      nota: "Opção habitual em alimentação variada e equilibrada; atenção a versões adoçadas e ao contexto individual (como intolerância à lactose).",
+      fonte: "AS2, AS5, AS8"
     },
     conservador: {
       status: "caution",
@@ -148,7 +173,8 @@ const REGRAS_POR_PERFIL = {
     prevencao: {
       status: "ok",
       nota: "Pode ser alternativa ao sal comum para quem tem função renal normal. Não use se você tem doença renal ou toma certos medicamentos, sem liberação médica.",
-      fonte: "K8, REVISAR"
+      // REVISAR: sal light não é abordado em bases_cientificas.pdf; ressalva clínica mantida conforme definição.
+      fonte: "AS6"
     },
     conservador: {
       status: "avoid",
@@ -164,8 +190,8 @@ const REGRAS_POR_PERFIL = {
   ultra: {
     prevencao: {
       status: "caution",
-      nota: "Fora da listagem — conferir com nutricionista. Reduzir ultraprocessados ajuda a manter o sal abaixo de 5 g/dia.",
-      fonte: "A1, S4, REVISAR"
+      nota: "Moderar o consumo e a frequência: bebidas adoçadas, embutidos e temperos prontos costumam concentrar sódio, açúcares livres ou gorduras saturadas (metas da OMS: sal < 5 g/dia, açúcares livres ≤ 10% e gorduras saturadas < 10%).",
+      fonte: "AS2, AS5, AS6, AS7, AS9"
     },
     conservador: {
       status: "avoid",
@@ -181,8 +207,8 @@ const REGRAS_POR_PERFIL = {
   livre: {
     prevencao: {
       status: "ok",
-      nota: "Fora da listagem — conferir com nutricionista. Item básico para refeições preparadas com pouco sal.",
-      fonte: "A1, S4, REVISAR"
+      nota: "Opção habitual para compor refeições equilibradas e variadas; prefira preparos simples (cozido ou grelhado em vez de frito), com pouco sal e combinados a vegetais e fibras.",
+      fonte: "AS2, AS4, AS6, AS9, AS10"
     },
     conservador: {
       status: "ok",
@@ -217,7 +243,7 @@ function getStatus(food, profile) {
 
   let nota = regraPerfil.nota;
 
-  if (food.foraListagem && food.regra !== "carambola" && !nota.includes("Fora da listagem")) {
+  if (profile !== "prevencao" && food.foraListagem && food.regra !== "carambola" && !nota.includes("Fora da listagem")) {
     nota = `Fora da listagem — conferir com nutricionista. ${nota}`;
   }
 
@@ -235,61 +261,87 @@ function getStatus(food, profile) {
 const PERFIS = {
   prevencao: {
     nome: "Quero me prevenir",
-    descricaoCurta: "Cuidar da pressão e manter alimentação saudável no dia a dia.",
+    descricaoCurta: "Orientações de alimentação saudável e equilibrada para o dia a dia.",
+    rotuloConteudo: "Orientações de alimentação saudável",
     tema: "prevencao",
     pdfFile: "guia-prevencao.pdf",
-    avisoFixo: "Orientação geral. As diretrizes de referência são para pessoas com doença renal crônica.",
-    resumo: "Foco em alimentação variada com mais vegetais, menos ultraprocessados e menos de 5 g de sal por dia.",
-    meta: "Sódio < 2 g/dia (< 5 g de sal/dia — OMS) • Padrão alimentar variado com vegetais • Hidratação: conferir com nutricionista.",
+    avisoFixo: "Se você tem hipertensão, diabetes ou histórico familiar de doença renal, converse com um profissional de saúde.",
+    resumoTag: "Orientações de alimentação saudável",
+    resumoCaveat: "Orientações de alimentação saudável — adapte às suas necessidades individuais com um profissional de saúde.",
+    comerEvitarIntro: "Orientações de alimentação saudável com itens acessíveis do dia a dia, priorizando variedade e equilíbrio nas porções.",
+    sugestaoDiaIntro: "Toque em cada refeição para ver combinações variadas de alimentos frescos e preparos simples — sem quantidades fixas.",
+    alimentosIntro: "Busque ou filtre orientações de alimentação saudável para itens do dia a dia — variedade e equilíbrio nas porções fazem parte de uma dieta saudável.",
+    preparoTitle: "Higiene, preparo simples e temperos",
+    entenderIntro: "Toque em cada pergunta para entender os princípios de uma alimentação saudável segundo as diretrizes da OMS.",
+    resumo: "Orientações de alimentação saudável para pessoas sem doença renal diagnosticada, baseadas nos princípios da OMS: dieta adequada, balanceada, moderada e diversa.",
+    meta: "Frutas, hortaliças, leguminosas e cereais integrais ≥ 400 g/dia • Fibras naturais ≥ 25 g/dia • Sal < 5 g/dia (< 2 g de sódio) • Açúcares livres ≤ 10% (benefício extra ≤ 5%) • Gorduras saturadas < 10% e trans < 1%.",
+    habitosPdf: "Dieta adequada, balanceada, moderada e diversa, com alimentos seguros, porções equilibradas e redução de bebidas adoçadas e frituras.",
     metasCards: [
+      {
+        icon: "protein",
+        label: "Base da alimentação",
+        value: "≥ 400 g/dia",
+        desc: "Priorize frutas, hortaliças, leguminosas e cereais integrais, buscando pelo menos 25 g/dia de fibras naturais e variedade entre grupos.",
+        fonte: "AS2, AS4, AS10"
+      },
       {
         icon: "salt",
         label: "Sal por dia",
         value: "< 5 g/dia",
-        desc: "Menos de 2 g de sódio/dia (referência da OMS para adultos).",
-        fonte: "S4, REVISAR"
-      },
-      {
-        icon: "protein",
-        label: "Padrão do prato",
-        value: "Mais vegetais",
-        desc: "Dieta saudável e variada, priorizando in natura e menos ultraprocessados.",
-        fonte: "A1, REVISAR"
+        desc: "Limite o sódio a menos de 2 g/dia (OMS), usando temperos naturais e moderando molhos e condimentos prontos.",
+        fonte: "AS6, AS9"
       },
       {
         icon: "water",
-        label: "Hidratação e sal",
-        value: "Conferir com nutricionista",
-        desc: "Volume de água varia por pessoa; sal light pode ser opção só com função renal normal.",
-        fonte: "K8, REVISAR"
+        label: "O que limitar",
+        value: "Açúcar e gorduras",
+        desc: "Açúcares livres até 10% da energia (melhor ≤ 5%), gorduras saturadas < 10% e trans < 1%. Prefira óleos vegetais e alimentos cozidos a frituras.",
+        fonte: "AS5, AS7, AS9"
       }
     ],
+    comerLista: [
+      "<strong>Frutas, verduras e legumes variados:</strong> busque pelo menos 400 g por dia (frescos, cozidos, congelados ou enlatados sem excesso de sal ou açúcar).",
+      "<strong>Leguminosas e cereais (incluindo integrais):</strong> feijão, lentilha, grão-de-bico, arroz, milho e aveia são fontes de carboidratos de qualidade e ajudam a atingir 25 g/dia ou mais de fibras naturais.",
+      "<strong>Fontes variadas de proteínas:</strong> inclua peixes (fontes de ômega-3), ovos, frango, carnes magras e laticínios dentro de uma dieta balanceada.",
+      "<strong>Gorduras insaturadas com atenção às porções:</strong> prefira azeite de oliva, óleos vegetais (canola, soja, milho, girassol, gergelim), nozes e castanhas sem sal (2 a 4 porções/dia no total).",
+      "<strong>Temperos naturais e preparo simples:</strong> cozinhe, asse ou grelhe com alho, cebola, ervas frescas e limão."
+    ],
+    evitarLista: [
+      "<strong>Excesso de sal e temperos prontos:</strong> mantenha o sal total abaixo de 5 g/dia (< 2 g de sódio) e modere caldos e molhos industrializados.",
+      "<strong>Açúcares livres e bebidas adoçadas:</strong> limite a até 10% das calorias (ideal ≤ 5%), reduzindo refrigerantes, refrescos adoçados, doces e sobremesas.",
+      "<strong>Gorduras saturadas, trans e frituras:</strong> prefira cozinhar a fritar, troque manteiga e banha por óleos vegetais e modere óleo de coco e industrializados como biscoitos recheados, sorvetes e margarinas.",
+      "<strong>Embutidos e industrializados ricos em sal e gordura:</strong> salsicha, linguiça, presunto e mortadela devem ser reduzidos na rotina.",
+      "<strong>Carambola (cautela):</strong> consumir com moderação; se você tem hipertensão, diabetes ou histórico familiar e nunca avaliou a função renal, converse com um profissional antes."
+    ],
     dicas: [
-      "Priorize alimentos de origem vegetal e reduza ultraprocessados.",
-      "Mantenha o sal total abaixo de 5 g/dia (< 2 g de sódio/dia).",
-      "Se tiver pressão alta, diabetes ou histórico renal na família, faça acompanhamento médico e nutricional."
+      "Olhe para o conjunto da alimentação: variedade entre grupos e porções equilibradas contam mais do que alimentos isolados.",
+      "Reduza sal (< 5 g/dia), açúcares livres (≤ 10%, melhor ≤ 5%) e frituras; troque manteiga e banha por óleos vegetais.",
+      "Lave vegetais e frutas frescas com água potável (e hipoclorito quando possível); opções cozidas, congeladas ou enlatadas também são válidas.",
+      "Se você tem hipertensão, diabetes ou histórico familiar de doença renal, converse com um profissional de saúde."
     ],
     preparo: {
       fervuraNecessaria: false,
-      fervuraBadge: "Não necessária na prevenção",
-      fervuraTitulo: "Cozimento de legumes e tubérculos",
-      fervuraIntro: "Na prevenção sem doença renal, não é necessário ferver e descartar a água para retirar potássio.",
+      fervuraBadge: "Alimentos seguros e preparo simples",
+      fervuraTitulo: "Higienização e métodos de preparo",
+      fervuraIntro: "Cuidar da segurança dos alimentos e escolher preparos sem fritura preserva nutrientes e evita excesso de gorduras e sal.",
       fervuraSteps: [
-        "Lave e corte legumes e tubérculos normalmente.",
-        "Cozinhe com pouca adição de sal.",
-        "Não há necessidade de descartar a água do cozimento.",
-        "Finalize com temperos naturais como alho, cebola, ervas e limão."
+        "Lave vegetais e frutas frescas cuidadosamente com água potável (e hipoclorito de sódio, quando possível).",
+        "Prefira cozinhar, assar ou grelhar em vez de fritar, pois a fritura aumenta a quantidade de lipídios.",
+        "Vegetais cozidos, congelados ou enlatados também trazem benefícios quando preparados sem excesso de sal ou molhos prontos.",
+        "Substitua manteiga e banha por óleos vegetais ricos em gorduras insaturadas (como soja, milho, girassol, canola ou azeite)."
       ],
       temperosTitulo: "Temperos naturais e controle de sal",
-      temperosIntro: "Manter o sódio abaixo de 2 g/dia (< 5 g de sal/dia) ajuda a proteger a pressão e a saúde geral.",
+      temperosIntro: "Limitar o sódio a menos de 2 g/dia (< 5 g de sal de cozinha) reduz riscos associados ao consumo excessivo.",
       temperosLista: [
         "<strong>Use no dia a dia:</strong> alho, cebola, cheiro-verde, coentro, salsinha, orégano e limão.",
-        "<strong>Modere caldos e temperos prontos:</strong> concentram muito sódio.",
+        "<strong>Modere molhos e condimentos prontos:</strong> podem aumentar bastante o teor de sal e açúcares das preparações.",
         "<strong>Sal light ou dietético:</strong> pode ser alternativa ao sal comum para quem tem função renal normal; não use sem liberação médica se tiver doença renal ou tomar certos medicamentos."
       ]
     },
-    liquidosPdf: "Conferir com nutricionista conforme condições clínicas individuais (orientação geral).",
-    fontesResumo: "A1, S4, K8, REVISAR (orientação geral; diretrizes originais são para DRC)."
+    liquidosPdf: "",
+    disclaimerHtml: "<strong>Atenção:</strong> Materiais educativos; não substituem avaliação profissional. Se você tem hipertensão, diabetes ou histórico familiar de doença renal, converse com um profissional de saúde.",
+    referenciasHtml: "<strong>Referências:</strong> TORRES, Elizabeth Aparecida Ferraz da Silva; SILVA, Sandra Maria Chemin Seabra da (coord.). <em>Bases científicas da alimentação saudável: diretrizes da OMS</em>. Autoras: Eliana Bistriche Giuntini, Fernanda de Oliveira Martins, Kristy Soraya Coelho e Silvia Cozzolino. São Paulo: ILSI Brasil — International Life Sciences Institute do Brasil, 2025. E-book (Versão 01). Projeto acadêmico — UFPB.",
+    fontesResumo: "TORRES, Elizabeth Aparecida Ferraz da Silva; SILVA, Sandra Maria Chemin Seabra da (coord.). Bases científicas da alimentação saudável: diretrizes da OMS. Autoras: Eliana Bistriche Giuntini, Fernanda de Oliveira Martins, Kristy Soraya Coelho e Silvia Cozzolino. São Paulo: ILSI Brasil — International Life Sciences Institute do Brasil, 2025. E-book (Versão 01)."
   },
 
   conservador: {
@@ -348,7 +400,9 @@ const PERFIS = {
       ]
     },
     liquidosPdf: "Conferir com nutricionista e médico conforme avaliação clínica individual.",
-    fontesResumo: "A1–A2, S1–S3, P1–P5, K1–K8, F1–F4, C2, REVISAR."
+    fontesResumo: "A1–A2, S1–S3, P1–P5, K1–K8, F1–F4, C2, REVISAR.",
+    disclaimerHtml: "<strong>Atenção:</strong> Materiais educativos; não substituem avaliação profissional. Necessidades de proteína, potássio, fósforo e líquidos variam conforme estágio da doença renal, modalidade de tratamento, exames laboratoriais e estado nutricional.",
+    referenciasHtml: "<strong>Referências científicas:</strong> KDIGO 2024 <em>Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease</em>; Diretriz BRASPEN de Terapia Nutricional no Paciente com Doença Renal (2021); Linhas de Cuidado do Ministério da Saúde (DRC em Adultos — listagem de potássio); Guia REA Fiocruz/OPAS e literatura especializada atual. Projeto acadêmico — Nefrologia / UFPB."
   },
 
   dialise: {
@@ -407,9 +461,50 @@ const PERFIS = {
       ]
     },
     liquidosPdf: "Individualizado conforme volume urinário residual e ganho de peso interdialítico (2–4% do peso seco).",
-    fontesResumo: "A2, S1–S2, P6, K1–K8, F1–F4, L1–L3, C1–C2, REVISAR."
+    fontesResumo: "A2, S1–S2, P6, K1–K8, F1–F4, L1–L3, C1–C2, REVISAR.",
+    disclaimerHtml: "<strong>Atenção:</strong> Materiais educativos; não substituem avaliação profissional. Necessidades de proteína, potássio, fósforo e líquidos variam conforme estágio da doença renal, modalidade de tratamento, exames laboratoriais e estado nutricional.",
+    referenciasHtml: "<strong>Referências científicas:</strong> KDIGO 2024 <em>Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease</em>; Diretriz BRASPEN de Terapia Nutricional no Paciente com Doença Renal (2021); Linhas de Cuidado do Ministério da Saúde (DRC em Adultos — listagem de potássio); Guia REA Fiocruz/OPAS e literatura especializada atual. Projeto acadêmico — Nefrologia / UFPB."
   }
 };
+
+const EXPLICACOES_PREVENCAO = [
+  {
+    tag: "Princípios da OMS",
+    title: "O que torna uma alimentação saudável?",
+    paragraphs: [
+      "Segundo as diretrizes da OMS reunidas no material de base, não existe apenas um alimento isolado \"saudável\" ou \"não saudável\", mas sim padrões alimentares saudáveis construídos pelo conjunto dos alimentos, pela adequação das porções e pela frequência de consumo.",
+      "Uma dieta saudável atende a quatro princípios: adequada (fornece nutrientes suficientes sem excessos), balanceada (equilíbrio entre energia e fontes de carboidratos, proteínas e gorduras), moderada (limita o que pode prejudicar a saúde) e diversa (varia alimentos dentro e entre grupos), sempre com alimentos seguros."
+    ],
+    tip: "Busque variedade no prato ao longo da semana, lavando frutas e hortaliças em água potável e combinando alimentos frescos e preparos caseiros."
+  },
+  {
+    tag: "Carboidratos e Fibras",
+    title: "Por que priorizar frutas, vegetais, leguminosas e grãos integrais?",
+    paragraphs: [
+      "A OMS recomenda que a maior parte dos carboidratos venha de cereais integrais, hortaliças, frutas e leguminosas — somando pelo menos 400 g por dia de vegetais e frutas e pelo menos 25 g por dia de fibras presentes naturalmente nos alimentos (não em cápsulas ou suplementos isolados).",
+      "Essas fibras contribuem para a saciedade, a saúde intestinal, o controle da glicose após as refeições e do colesterol. Já os açúcares livres (açúcar de mesa, refrigerantes, refrescos e doces) devem ficar em até 10% das calorias diárias — com benefício adicional em 5% ou menos."
+    ],
+    tip: "Combine cereais integrais e tradicionais sem excluir cereais do dia a dia, e troque bebidas adoçadas por opções sem açúcar adicionado."
+  },
+  {
+    tag: "Sal e Gorduras",
+    title: "Como cuidar do sal e escolher melhores gorduras no preparo?",
+    paragraphs: [
+      "A OMS recomenda limitar o sódio a menos de 2 g por dia (equivalente a menos de 5 g de sal de cozinha), manter os lipídios totais em até 30% das calorias, as gorduras saturadas abaixo de 10% e as gorduras trans abaixo de 1%.",
+      "No preparo diário, cozinhar em vez de fritar reduz o aporte de lipídios, e substituir manteiga e banha por óleos vegetais (como soja, milho, girassol, canola ou azeite de oliva), além de consumir peixes, nozes e sementes (com atenção às porções de óleos, nozes e castanhas: 2 a 4 porções/dia no total), favorece gorduras insaturadas protetoras."
+    ],
+    tip: "Use alho, cebola, ervas frescas e limão para dar sabor com menos sal, e modere molhos prontos, embutidos e industrializados com gordura hidrogenada."
+  },
+  {
+    tag: "Cuidado Individual",
+    title: "Quando é preciso orientação profissional específica?",
+    paragraphs: [
+      "As orientações deste perfil valem para pessoas saudáveis, sem doença renal diagnosticada, e lembram que até alimentos comuns variam conforme o contexto individual (como no caso de intolerância à lactose).",
+      "Se você tiver doença renal, converse com seu médico — pois orientações específicas de minerais como potássio, fósforo ou de quantidade de proteína dependem de avaliação clínica e exames. O mesmo vale se você tem hipertensão, diabetes ou histórico familiar de doença renal."
+    ],
+    tip: "Materiais educativos ajudam nas escolhas do dia a dia, mas não substituem a avaliação individual com médico ou nutricionista."
+  }
+];
 
 const EXPLICACOES = [
   {
@@ -587,15 +682,20 @@ const menuToggleBtn = document.getElementById("menuToggleBtn");
 const topbarMenu = document.getElementById("topbarMenu");
 const profileSwitcherBtn = document.getElementById("profileSwitcherBtn");
 const profileSwitcherMenu = document.getElementById("profileSwitcherMenu");
+const resumoTag = document.getElementById("resumoTag");
 const resumoTitle = document.getElementById("resumoTitle");
 const profileSummary = document.getElementById("profileSummary");
+const resumoCaveat = document.getElementById("resumoCaveat");
 const prevencaoNotice = document.getElementById("prevencaoNotice");
 const metaCardsGrid = document.getElementById("metaCardsGrid");
 const tipsList = document.getElementById("tipsList");
+const comerEvitarIntro = document.getElementById("comerEvitarIntro");
 const comerContainer = document.getElementById("comerContainer");
 const evitarContainer = document.getElementById("evitarContainer");
+const sugestaoDiaIntro = document.getElementById("sugestaoDiaIntro");
 const mealTabs = document.getElementById("mealTabs");
 const mealPanel = document.getElementById("mealPanel");
+const alimentosIntro = document.getElementById("alimentosIntro");
 const foodsContainer = document.getElementById("foodsContainer");
 const foodsCount = document.getElementById("foodsCount");
 const foodsLegend = document.getElementById("foodsLegend");
@@ -604,10 +704,15 @@ const groupDropdown = document.getElementById("groupDropdown");
 const groupFilterBtn = document.getElementById("groupFilterBtn");
 const groupFilterLabel = document.getElementById("groupFilterLabel");
 const groupFilterMenu = document.getElementById("groupFilterMenu");
+const preparoTitle = document.getElementById("preparoTitle");
+const preparoIntro = document.getElementById("preparoIntro");
 const preparoContainer = document.getElementById("preparoContainer");
+const entenderIntro = document.getElementById("entenderIntro");
 const qaList = document.getElementById("qaList");
 const downloadProfileName = document.getElementById("downloadProfileName");
 const staticPdfLink = document.getElementById("staticPdfLink");
+const footerDisclaimer = document.getElementById("footerDisclaimer");
+const footerReferences = document.getElementById("footerReferences");
 const pdfSheet = document.getElementById("pdfSheet");
 
 function populateGroupFilter() {
@@ -672,8 +777,9 @@ function selectFoodGroup(value) {
   renderFoods();
 }
 
-function renderQaList() {
-  qaList.innerHTML = EXPLICACOES.map((item) => {
+function renderQaList(profileKey = currentProfile) {
+  const list = profileKey === "prevencao" ? EXPLICACOES_PREVENCAO : EXPLICACOES;
+  qaList.innerHTML = list.map((item) => {
     const paragraphsHtml = (item.paragraphs || [item.text])
       .filter(Boolean)
       .map((p) => `<p>${p}</p>`)
@@ -698,6 +804,21 @@ function renderQaList() {
 }
 
 function renderComerEvitar(profileKey) {
+  const profileObj = PERFIS[profileKey];
+  if (profileObj && Array.isArray(profileObj.comerLista) && Array.isArray(profileObj.evitarLista)) {
+    comerContainer.innerHTML = `
+      <ul class="clean-list">
+        ${profileObj.comerLista.map((line) => `<li>${line}</li>`).join("")}
+      </ul>
+    `;
+    evitarContainer.innerHTML = `
+      <ul class="clean-list">
+        ${profileObj.evitarLista.map((line) => `<li>${line}</li>`).join("")}
+      </ul>
+    `;
+    return;
+  }
+
   const { comerLines, fervuraLines, evitarLines, moderarLines } = buildStatusLists(profileKey);
 
   comerContainer.innerHTML = `
@@ -950,10 +1071,15 @@ function buildPdfMenusSection(profileKey) {
     `;
   }).join("");
 
+  const legendText =
+    profileKey === "prevencao"
+      ? "Legenda: ✓ Habitual | ⚠ Moderar. Sugestões ilustrativas, sem quantidades — ajuste porções às suas necessidades e preferências."
+      : "Legenda: ✓ Habitual | ♨ Fervura (se indicado) | ⚠ Moderar conforme exames. Sugestões ilustrativas, sem quantidades — definir porções com nutricionista.";
+
   return `
     <div class="pdf-menus-section">
       <h2>Cardápios prontos — ${PERFIS[profileKey].nome}</h2>
-      <p class="pdf-menus-legend">Legenda: ✓ Habitual | ♨ Fervura (se indicado) | ⚠ Moderar conforme exames. Sugestões ilustrativas, sem quantidades — definir porções com nutricionista.</p>
+      <p class="pdf-menus-legend">${legendText}</p>
       <div class="pdf-menus-grid">${colsHtml}</div>
     </div>
   `;
@@ -1004,39 +1130,77 @@ function buildPdfFoodsTable(profile) {
 }
 
 function buildPdfSheet(profileKey, p) {
-  const { comerLines, fervuraLines, evitarLines, moderarLines } = buildStatusLists(profileKey);
   const prep = p.preparo;
+  const isPrevencao = profileKey === "prevencao";
+
+  let comerHtml = "";
+  let evitarHtml = "";
+  if (Array.isArray(p.comerLista) && Array.isArray(p.evitarLista)) {
+    comerHtml = `<ul>${p.comerLista.map((item) => `<li>${item}</li>`).join("")}</ul>`;
+    evitarHtml = `<ul>${p.evitarLista.map((item) => `<li>${item}</li>`).join("")}</ul>`;
+  } else {
+    const { comerLines, fervuraLines, evitarLines, moderarLines } = buildStatusLists(profileKey);
+    comerHtml = `
+      <ul>${comerLines.map((item) => `<li>${item}</li>`).join("")}</ul>
+      ${
+        fervuraLines.length
+          ? `<p style="margin-top:4px;font-weight:700;">♨ Com fervura (se indicado):</p><ul>${fervuraLines.map((item) => `<li>${item}</li>`).join("")}</ul>`
+          : ""
+      }
+    `;
+    evitarHtml = `
+      <ul>${evitarLines.map((item) => `<li>${item}</li>`).join("")}</ul>
+      ${
+        moderarLines.length
+          ? `<p style="margin-top:4px;font-weight:700;">⚠ Moderar:</p><ul>${moderarLines.map((item) => `<li>${item}</li>`).join("")}</ul>`
+          : ""
+      }
+    `;
+  }
+
   const prepSummaryText = prep.fervuraNecessaria
     ? `<ol>${prep.fervuraSteps.map((s) => `<li>${s}</li>`).join("")}</ol>`
-    : `<p><strong>Fervura com descarte da água:</strong> não necessária na prevenção sem doença renal.</p><ul>${prep.temperosLista.map((s) => `<li>${s}</li>`).join("")}</ul>`;
+    : `<ol>${prep.fervuraSteps.map((s) => `<li>${s}</li>`).join("")}</ol><p style="margin-top:4px;"><strong>${prep.temperosTitulo}:</strong></p><ul>${prep.temperosLista.map((s) => `<li>${s}</li>`).join("")}</ul>`;
 
-  pdfSheet.innerHTML = `
-    <div class="pdf-header-box">
-      <p class="pdf-kicker">Alimentação e Saúde Renal • Guia Individualizado (${p.nome})</p>
-      <h1>Perfil: ${p.nome}</h1>
+  const kickerText = isPrevencao
+    ? `${p.rotuloConteudo} • ${p.nome}`
+    : `Alimentação e Saúde Renal • Guia Individualizado (${p.nome})`;
+
+  const headerLines = isPrevencao
+    ? `
+      ${p.avisoFixo ? `<p class="pdf-aviso-geral"><strong>Nota:</strong> ${p.avisoFixo}</p>` : ""}
+      <p><strong>${p.rotuloConteudo}:</strong> ${p.meta}</p>
+      <p><strong>Princípios e hábitos:</strong> ${p.habitosPdf}</p>
+    `
+    : `
       ${p.avisoFixo ? `<p class="pdf-aviso-geral"><strong>Nota:</strong> ${p.avisoFixo}</p>` : ""}
       <p><strong>Metas de referência (individualizar com equipe):</strong> ${p.meta}</p>
       <p><strong>Líquidos:</strong> ${p.liquidosPdf}</p>
+    `;
+
+  const notesTitle = isPrevencao
+    ? "Anotações pessoais / consulta (hábitos, metas ou orientações profissionais):"
+    : "Anotações da equipe de saúde / paciente (exames, metas individualizadas, líquidos ou porções):";
+
+  const sourcesLine = isPrevencao
+    ? `<p class="pdf-sources-note">${p.referenciasHtml}</p><p class="pdf-sources-note">Materiais educativos; não substituem avaliação profissional.</p>`
+    : `<p class="pdf-sources-note"><strong>Fontes:</strong> ${p.fontesResumo}</p>`;
+
+  pdfSheet.innerHTML = `
+    <div class="pdf-header-box">
+      <p class="pdf-kicker">${kickerText}</p>
+      <h1>Perfil: ${p.nome}</h1>
+      ${headerLines}
     </div>
 
     <div class="pdf-cols-2">
       <div class="pdf-panel">
         <h2>✓ O que comer no dia a dia</h2>
-        <ul>${comerLines.map((item) => `<li>${item}</li>`).join("")}</ul>
-        ${
-          fervuraLines.length
-            ? `<p style="margin-top:4px;font-weight:700;">♨ Com fervura (se indicado):</p><ul>${fervuraLines.map((item) => `<li>${item}</li>`).join("")}</ul>`
-            : ""
-        }
+        ${comerHtml}
       </div>
       <div class="pdf-panel">
         <h2 class="pdf-heading-avoid">✕ O que evitar ou moderar</h2>
-        <ul>${evitarLines.map((item) => `<li>${item}</li>`).join("")}</ul>
-        ${
-          moderarLines.length
-            ? `<p style="margin-top:4px;font-weight:700;">⚠ Moderar:</p><ul>${moderarLines.map((item) => `<li>${item}</li>`).join("")}</ul>`
-            : ""
-        }
+        ${evitarHtml}
       </div>
     </div>
 
@@ -1056,11 +1220,11 @@ function buildPdfSheet(profileKey, p) {
     ${buildPdfFoodsTable(profileKey)}
 
     <div class="pdf-notes-line">
-      <strong>Anotações da equipe de saúde / paciente (exames, metas individualizadas, líquidos ou porções):</strong>
+      <strong>${notesTitle}</strong>
       <div class="pdf-line"></div>
       <div class="pdf-line"></div>
       <div class="pdf-line"></div>
-      <p class="pdf-sources-note"><strong>Fontes:</strong> ${p.fontesResumo}</p>
+      ${sourcesLine}
     </div>
   `;
 }
@@ -1072,7 +1236,10 @@ function applyProfile(key) {
 
   document.documentElement.dataset.theme = safeKey;
   const p = PERFIS[safeKey];
-  document.title = `Alimentação e Saúde Renal — ${p.nome}`;
+  const isPrevencao = safeKey === "prevencao";
+  document.title = isPrevencao
+    ? `${p.rotuloConteudo} — ${p.nome}`
+    : `Alimentação e Saúde Renal — ${p.nome}`;
 
   document.querySelectorAll(".profile-card").forEach((card) => {
     const isSelected = card.dataset.profile === safeKey;
@@ -1088,8 +1255,20 @@ function applyProfile(key) {
 
   stickyProfileName.textContent = p.nome;
   downloadProfileName.textContent = p.nome;
+  resumoTag.textContent = p.resumoTag || "Resumo do seu perfil";
   resumoTitle.textContent = p.nome;
   profileSummary.textContent = p.resumo;
+  resumoCaveat.textContent = p.resumoCaveat || "Metas gerais — ajuste sempre conforme exames e orientação profissional.";
+  comerEvitarIntro.textContent = p.comerEvitarIntro || "Orientações para o seu perfil com itens acessíveis — adapte sempre conforme exames e orientação profissional.";
+  sugestaoDiaIntro.textContent = p.sugestaoDiaIntro || "Toque em cada refeição para ver combinações práticas — quantidades dependem de exames e orientação profissional.";
+  alimentosIntro.textContent = p.alimentosIntro || "Busque ou filtre pela orientação para o perfil ativo — ajustes individuais dependem de exames e orientação profissional.";
+  preparoTitle.textContent = p.preparoTitle || "Técnica da água fervente e temperos";
+  preparoIntro.textContent = isPrevencao
+    ? "Cuidados de higiene e preparo simples para o dia a dia."
+    : "Cuidados na cozinha adaptados ao perfil escolhido.";
+  entenderIntro.textContent = p.entenderIntro || "Toque em cada pergunta para entender como sódio, potássio, proteína e fósforo atuam nos rins.";
+  footerDisclaimer.innerHTML = p.disclaimerHtml;
+  footerReferences.innerHTML = p.referenciasHtml;
 
   if (p.avisoFixo) {
     prevencaoNotice.textContent = p.avisoFixo;
@@ -1121,12 +1300,13 @@ function applyProfile(key) {
 
   tipsList.innerHTML = p.dicas.map((d) => `<li>${d}</li>`).join("");
 
-  foodsLegend.hidden = safeKey === "prevencao";
+  foodsLegend.hidden = isPrevencao;
 
   renderComerEvitar(safeKey);
   renderMealTabs();
   renderPreparo(p);
   renderFoods();
+  renderQaList(safeKey);
   buildPdfSheet(safeKey, p);
 }
 
@@ -1413,6 +1593,5 @@ document.getElementById("downloadPdfBtnBottom").addEventListener("click", () => 
 
 // Inicialização
 populateGroupFilter();
-renderQaList();
 applyProfile(currentProfile);
 auditProfiles();

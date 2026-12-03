@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alimentação e Saúde Renal — Quero me prevenir</title>
+  <title>Orientações de alimentação saudável — Quero me prevenir</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -123,7 +123,7 @@
               <span class="selected-badge">Selecionado</span>
             </div>
             <h2>Quero me prevenir</h2>
-            <p>Cuidar da pressão e manter alimentação saudável no dia a dia.</p>
+            <p>Orientações de alimentação saudável e equilibrada para o dia a dia.</p>
           </button>
 
           <button type="button" class="card profile-card" role="tab" aria-selected="false" data-profile="conservador">
@@ -151,14 +151,14 @@
     <section id="resumo" class="section-block band-light">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag">Resumo do seu perfil</span>
+          <span class="section-tag" id="resumoTag">Orientações de alimentação saudável</span>
           <h2 id="resumoTitle">Quero me prevenir</h2>
           <p id="profileSummary"></p>
-          <p class="section-caveat">Metas gerais — ajuste sempre conforme exames e orientação profissional.</p>
+          <p class="section-caveat" id="resumoCaveat">Orientações de alimentação saudável — adapte às suas necessidades individuais com um profissional de saúde.</p>
         </div>
 
         <div id="prevencaoNotice" class="prevencao-notice" role="note" hidden>
-          Orientação geral. As diretrizes de referência são para pessoas com doença renal crônica.
+          Se você tem hipertensão, diabetes ou histórico familiar de doença renal, converse com um profissional de saúde.
         </div>
 
         <div class="summary-grid" id="metaCardsGrid"></div>
@@ -176,7 +176,7 @@
         <div class="section-head">
           <span class="section-tag">Comer e evitar</span>
           <h2>O que priorizar e o que reduzir</h2>
-          <p>Orientações para o seu perfil com itens acessíveis — adapte sempre conforme exames e orientação profissional.</p>
+          <p id="comerEvitarIntro">Orientações de alimentação saudável com itens acessíveis do dia a dia, priorizando variedade e equilíbrio nas porções.</p>
         </div>
 
         <div class="two-col">
@@ -205,7 +205,7 @@
         <div class="section-head">
           <span class="section-tag">Sugestão de dia</span>
           <h2>Ideias simples de refeições</h2>
-          <p>Toque em cada refeição para ver combinações práticas — quantidades dependem de exames e orientação profissional.</p>
+          <p id="sugestaoDiaIntro">Toque em cada refeição para ver combinações variadas de alimentos frescos e preparos simples — sem quantidades fixas.</p>
         </div>
 
         <div class="tab-bar" id="mealTabs" role="tablist" aria-label="Refeições do dia"></div>
@@ -222,7 +222,7 @@
         <div class="section-head">
           <span class="section-tag">Guia de alimentos</span>
           <h2>Cesta básica e feira</h2>
-          <p id="alimentosIntro">Busque ou filtre pela orientação para o perfil ativo — ajustes individuais dependem de exames e orientação profissional.</p>
+          <p id="alimentosIntro">Busque ou filtre orientações de alimentação saudável para itens do dia a dia — variedade e equilíbrio nas porções fazem parte de uma dieta saudável.</p>
         </div>
 
         <div class="food-controls">
@@ -288,7 +288,7 @@
       <div class="container">
         <div class="section-head">
           <span class="section-tag">Como preparar</span>
-          <h2>Técnica da água fervente e temperos</h2>
+          <h2 id="preparoTitle">Higiene, preparo simples e temperos</h2>
           <p id="preparoIntro">Cuidados na cozinha adaptados ao perfil escolhido.</p>
         </div>
 
@@ -302,7 +302,7 @@
         <div class="section-head">
           <span class="section-tag">Entenda o porquê</span>
           <h2>Perguntas frequentes sobre cada cuidado</h2>
-          <p>Toque em cada pergunta para entender como sódio, potássio, proteína e fósforo atuam nos rins.</p>
+          <p id="entenderIntro">Toque em cada pergunta para entender os princípios de uma alimentação saudável segundo as diretrizes da OMS.</p>
         </div>
 
         <div class="qa-list" id="qaList"></div>
@@ -332,11 +332,11 @@
         </div>
       </div>
 
-      <div class="disclaimer">
-        <strong>Atenção:</strong> Este material é educativo e não substitui a avaliação individual com médico ou nutricionista. Necessidades de proteína, potássio, fósforo e líquidos variam conforme estágio da doença renal, modalidade de tratamento, exames laboratoriais e estado nutricional.
+      <div class="disclaimer" id="footerDisclaimer">
+        <strong>Atenção:</strong> Materiais educativos; não substituem avaliação profissional. Se você tem hipertensão, diabetes ou histórico familiar de doença renal, converse com um profissional de saúde.
       </div>
-      <p class="references">
-        <strong>Referências científicas:</strong> KDIGO 2024 <em>Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease</em>; Diretriz BRASPEN de Terapia Nutricional no Paciente com Doença Renal (2021); Linhas de Cuidado do Ministério da Saúde (DRC em Adultos); Guia REA Fiocruz/OPAS e literatura especializada atual. Projeto acadêmico — Nefrologia / UFPB.
+      <p class="references" id="footerReferences">
+        <strong>Referências:</strong> TORRES, Elizabeth Aparecida Ferraz da Silva; SILVA, Sandra Maria Chemin Seabra da (coord.). <em>Bases científicas da alimentação saudável: diretrizes da OMS</em>. Autoras: Eliana Bistriche Giuntini, Fernanda de Oliveira Martins, Kristy Soraya Coelho e Silvia Cozzolino. São Paulo: ILSI Brasil — International Life Sciences Institute do Brasil, 2025. E-book (Versão 01). Projeto acadêmico — UFPB.
       </p>
     </div>
   </footer>

@@ -8,116 +8,116 @@ const REFEICOES = {
   prevencao: {
     cafe: [
       {
-        titulo: "Cuscuz nordestino com ovos",
+        titulo: "Cuscuz de milho com ovos e mamão",
         itens: ["Cuscuz de milho", "Ovos (galinha)", "Temperos naturais (alho, cebola, ervas)", "Mamão", "Café coado"],
-        dica: "Prepare o cuscuz e os ovos mexidos com pouco sal e ervas frescas.",
-        fonte: ["A1", "S4", "REVISAR"]
+        dica: "Prepare o cuscuz e os ovos com pouco sal e ervas frescas; evite adicionar excesso de açúcar ao café.",
+        fonte: ["AS2", "AS4", "AS5", "AS6", "AS9"]
       },
       {
-        titulo: "Tapioca com ovo e fruta",
+        titulo: "Tapioca com ovos mexidos e banana",
         itens: ["Tapioca (goma de mandioca)", "Ovos (galinha)", "Banana prata", "Café coado"],
-        dica: "Prefira recheios caseiros com pouco sal em vez de embutidos.",
-        fonte: ["A1", "S4", "REVISAR"]
+        dica: "Prefira recheios caseiros com pouco sal e frutas frescas no lugar de embutidos e bebidas adoçadas.",
+        fonte: ["AS4", "AS5", "AS6", "AS9"]
       },
       {
-        titulo: "Pão caseiro com iogurte e fruta",
+        titulo: "Pão com iogurte natural, fruta e castanhas",
         itens: ["Pão francês / caseiro", "Leite e iogurte natural", "Maçã", "Castanhas"],
-        dica: "Combine alimentos in natura e minimamente processados sem excesso de sal.",
-        fonte: ["A1", "S4", "REVISAR"]
+        dica: "Combine cereais, fruta fresca e castanhas sem adição de sal, mantendo atenção às porções.",
+        fonte: ["AS2", "AS4", "AS7", "AS10", "AS11"]
       },
       {
         titulo: "Inhame cozido com ovos e caju",
         itens: ["Inhame", "Ovos (galinha)", "Temperos naturais (alho, cebola, ervas)", "Caju"],
-        dica: "Cozinhe o inhame normalmente com pouco sal; não exige fervura com descarte da água.",
-        fonte: ["A1", "S4", "REVISAR"]
+        dica: "Cozinhe o inhame com pouco sal e sirva com fruta fresca lavada em água potável.",
+        fonte: ["AS4", "AS6", "AS9"]
       },
       {
-        titulo: "Batata-doce com banana-da-terra e café",
-        itens: ["Batata-doce", "Banana-da-terra", "Clara de ovo", "Café coado"],
-        dica: "Asse ou cozinhe com temperos naturais para variar o café da manhã.",
-        fonte: ["A1", "S4", "REVISAR"]
+        titulo: "Batata-doce cozida com ovos e banana-da-terra",
+        itens: ["Batata-doce", "Banana-da-terra", "Ovos (galinha)", "Café coado"],
+        dica: "Prefira preparos cozidos ou assados com óleo vegetal em pequena quantidade em vez de frituras.",
+        fonte: ["AS4", "AS7", "AS9"]
       },
       {
-        titulo: "Macaxeira cozida com fruta fresca",
+        titulo: "Macaxeira cozida com ovos e abacaxi",
         itens: ["Mandioca (macaxeira)", "Ovos (galinha)", "Abacaxi", "Água de coco"],
-        dica: "Evite manteiga com muito sal ou queijos ultraprocessados.",
-        fonte: ["A1", "S4", "REVISAR"]
+        dica: "Varie os alimentos vegetais ao longo do dia e evite exagerar na manteiga ou no sal.",
+        fonte: ["AS2", "AS4", "AS6", "AS7"]
       }
     ],
     almoco: [
       {
-        titulo: "Prato brasileiro clássico",
+        titulo: "Arroz, feijão, frango e salada fresca",
         itens: ["Arroz (branco ou parboilizado)", "Feijão", "Frango (cortes magros)", "Alface", "Cenoura", "Limão"],
-        dica: "Tempere a salada com limão e ervas no lugar de molhos prontos.",
-        fonte: ["A1", "S4", "REVISAR"]
+        dica: "Feijão e vegetais contribuem para a meta diária de fibras naturais; tempere a salada com limão e azeite ou óleo vegetal.",
+        fonte: ["AS4", "AS7", "AS9", "AS10"]
       },
       {
-        titulo: "Peixe grelhado com macaxeira",
+        titulo: "Peixe assado ou cozido com macaxeira e couve",
         itens: ["Peixe fresco", "Mandioca (macaxeira)", "Couve-manteiga", "Pimentão", "Temperos naturais (alho, cebola, ervas)", "Laranja lima"],
-        dica: "Use alho, cebola e limão para realçar o sabor do peixe sem exagerar no sal.",
-        fonte: ["A1", "S4", "REVISAR"]
+        dica: "Peixes trazem gorduras saudáveis; use alho, cebola e limão no preparo para reduzir o sal.",
+        fonte: ["AS4", "AS6", "AS7", "AS9"]
       },
       {
-        titulo: "Carne magra com lentilha e abóbora",
+        titulo: "Carne magra com lentilha, abóbora e agrião",
         itens: ["Carne bovina magra", "Arroz (branco ou parboilizado)", "Lentilha", "Abóbora", "Agrião", "Manga"],
-        dica: "Cozinhe os legumes normalmente e priorize temperos naturais.",
-        fonte: ["A1", "S4", "REVISAR"]
+        dica: "Prato colorido com leguminosa, hortaliças e fruta ajuda a alcançar 400 g/dia de vegetais e frutas.",
+        fonte: ["AS2", "AS4", "AS10"]
       },
       {
-        titulo: "Polenta com frango e quiabo",
+        titulo: "Polenta com frango ensopado e quiabo",
         itens: ["Fubá (polenta ou angu)", "Frango (cortes magros)", "Quiabo", "Repolho", "Temperos naturais (alho, cebola, ervas)", "Acerola"],
-        dica: "Prepare o frango ensopado sem caldos industrializados.",
-        fonte: ["A1", "S4", "REVISAR"]
+        dica: "Cozinhe o frango com temperos naturais em vez de usar caldos e condimentos prontos.",
+        fonte: ["AS4", "AS6", "AS9"]
       },
       {
-        titulo: "Macarrão caseiro com carne e brócolis",
+        titulo: "Macarrão caseiro com carne, brócolis e cenoura",
         itens: ["Macarrão", "Carne bovina magra", "Brócolis", "Cenoura", "Temperos naturais (alho, cebola, ervas)", "Melancia"],
-        dica: "Faça o molho em casa com ervas frescas e pouco sal.",
-        fonte: ["A1", "S4", "REVISAR"]
+        dica: "Combine cereais com hortaliças variadas e finalize o molho em casa com pouco sal.",
+        fonte: ["AS4", "AS6", "AS9", "AS10"]
       },
       {
-        titulo: "Grão-de-bico com peixe e farinha",
+        titulo: "Peixe com grão-de-bico, salada e abacaxi",
         itens: ["Peixe fresco", "Arroz (branco ou parboilizado)", "Grão-de-bico", "Farinha de mandioca", "Pepino", "Abobrinha", "Abacaxi"],
-        dica: "Refeição variada com vegetais e preparo simples da cesta básica.",
-        fonte: ["A1", "S4", "REVISAR"]
+        dica: "Diversifique entre grupos alimentares e prefira cozinhar ou grelhar em vez de fritar.",
+        fonte: ["AS2", "AS4", "AS7", "AS9", "AS10"]
       }
     ],
     jantar: [
       {
-        titulo: "Inhame com omelete e salada",
+        titulo: "Inhame com omelete e salada variada",
         itens: ["Inhame", "Ovos (galinha)", "Alface", "Pepino", "Temperos naturais (alho, cebola, ervas)", "Pêra"],
-        dica: "Refeição leve preparada com ervas frescas e pouco sal.",
-        fonte: ["A1", "S4", "REVISAR"]
+        dica: "Refeição equilibrada preparada com óleo vegetal em moderação, ervas frescas e pouco sal.",
+        fonte: ["AS2", "AS4", "AS6", "AS7", "AS9"]
       },
       {
-        titulo: "Cuscuz com frango desfiado",
+        titulo: "Cuscuz com frango desfiado e vegetais",
         itens: ["Cuscuz de milho", "Frango (cortes magros)", "Pimentão", "Abobrinha", "Limão", "Morango"],
-        dica: "Tempere o frango desfiado com alho, cebola e pimentão.",
-        fonte: ["A1", "S4", "REVISAR"]
+        dica: "Tempere com alho, cebola, pimentão e limão, mantendo o consumo total de sal abaixo de 5 g/dia.",
+        fonte: ["AS4", "AS6", "AS9"]
       },
       {
-        titulo: "Sopa caseira de legumes com carne",
+        titulo: "Sopa caseira de legumes com carne magra",
         itens: ["Batata", "Cenoura", "Chuchu", "Carne bovina magra", "Temperos naturais (alho, cebola, ervas)", "Maçã"],
-        dica: "Prepare o caldo com legumes e ervas frescas, sem cubos prontos.",
-        fonte: ["A1", "S4", "REVISAR"]
+        dica: "Prepare o caldo em casa com vegetais e ervas, evitando temperos industrializados.",
+        fonte: ["AS4", "AS6", "AS9"]
       },
       {
-        titulo: "Tapioca com frango e folhas",
+        titulo: "Tapioca com frango desfiado e folhas verdes",
         itens: ["Tapioca (goma de mandioca)", "Frango (cortes magros)", "Agrião", "Escarola", "Caqui"],
-        dica: "Ótima opção rápida com alimentos minimamente processados.",
-        fonte: ["A1", "S4", "REVISAR"]
+        dica: "Lave bem as folhas em água potável e combine com fruta fresca na refeição.",
+        fonte: ["AS2", "AS4", "AS9"]
       },
       {
-        titulo: "Angu com ovos e couve refogada",
+        titulo: "Angu com ovos, couve refogada e laranja",
         itens: ["Fubá (polenta ou angu)", "Ovos (galinha)", "Couve-manteiga", "Temperos naturais (alho, cebola, ervas)", "Laranja pêra ou bahiana"],
-        dica: "Refogue a couve com alho e pouco sal.",
-        fonte: ["A1", "S4", "REVISAR"]
+        dica: "Refogue a couve com pouco óleo vegetal, alho e sal moderado.",
+        fonte: ["AS4", "AS6", "AS7", "AS9"]
       },
       {
-        titulo: "Batata-doce com peixe e vagem",
+        titulo: "Batata-doce com peixe cozido e vagem",
         itens: ["Batata-doce", "Peixe fresco", "Vagem", "Repolho", "Limão", "Pitanga"],
-        dica: "Use limão e cheiro-verde para finalizar o peixe.",
-        fonte: ["A1", "S4", "REVISAR"]
+        dica: "Inclua vegetais cozidos ou crus e evite bebidas adoçadas para manter açúcares livres sob controle.",
+        fonte: ["AS4", "AS5", "AS9"]
       }
     ]
   },
